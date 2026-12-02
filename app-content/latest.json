@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "release_id": "f6783e206ddb5cbdef81379d172fc4aab9f97f12",
-  "content_version": "git-f6783e206ddb5cbdef81379d172fc4aab9f97f12",
-  "manifest_url": "https://basemhreaz-cloud.github.io/english-savant/app-content/f6783e206ddb5cbdef81379d172fc4aab9f97f12/manifest.json",
-  "manifest_sha256": "a427089462b6d183237d4c0c6094ba0f487a0a305d69195a7c3aae2fa3476baf",
+  "release_id": "fe00c6dcf27d30e1861956c97b0a0f323f649634",
+  "content_version": "git-fe00c6dcf27d30e1861956c97b0a0f323f649634",
+  "manifest_url": "https://basemhreaz-cloud.github.io/english-savant/app-content/fe00c6dcf27d30e1861956c97b0a0f323f649634/manifest.json",
+  "manifest_sha256": "a8d7ed14251681825bdd59ff21389253f6c0813e4cfd604ef32d7aec545977e7",
   "manifest_bytes": 2636117,
   "asset_count": 4154,
-  "total_bytes": 260230480,
-  "previous_release_id": "15a89d94a1f9a2d979c41448fb497162b7d2b2cc",
+  "total_bytes": 260231306,
+  "previous_release_id": "f6783e206ddb5cbdef81379d172fc4aab9f97f12",
   "update_policy": "stage-verify-atomic-activate",
   "minimum_app_content_schema": 1,
-  "video_inventory_url": "https://basemhreaz-cloud.github.io/english-savant/app-content/f6783e206ddb5cbdef81379d172fc4aab9f97f12/videos.json",
-  "video_inventory_sha256": "dae384cf090a65ed66a00ecfe07be345bcce12e4c1e12906e2c5b36a08392bc7",
+  "video_inventory_url": "https://basemhreaz-cloud.github.io/english-savant/app-content/fe00c6dcf27d30e1861956c97b0a0f323f649634/videos.json",
+  "video_inventory_sha256": "c0e2a209a3e6c3a1cf8a54eb82cdfb8832985a21c1e35a57112cb7c4a2c2116b",
   "video_inventory_bytes": 29736,
-  "release_sequence": 132
+  "release_sequence": 133
 }
