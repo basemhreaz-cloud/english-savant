@@ -16,7 +16,7 @@ DS.lang=function(){if(Q.get('lang')==='en'||Q.get('lang')==='ar')return Q.get('l
 DS.t=function(ar,en){return DS.lang()==='en'?(en==null?ar:en):ar};
 DS.num=function(n,lang){var s=String(n);return (lang||DS.lang())==='ar'?s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}):s};
 DS.setLang=function(l){l=l==='en'?'en':'ar';try{localStorage.setItem('es-interface-language',l)}catch(e){}applyLang();try{var ev=new CustomEvent('es:interface-language',{detail:{language:l}});window.dispatchEvent(ev);D.dispatchEvent(new CustomEvent('es:interface-language',{detail:{language:l}}))}catch(e){}};
-function applyLang(){var l=DS.lang();DE.lang=l;DE.dir=l==='ar'?'rtl':'ltr';chrome();if(started)render()}
+function applyLang(){var l=DS.lang();DE.lang=l;DE.dir=l==='ar'?'rtl':'ltr';chrome();if(started)render();var pt=D.querySelector('.ds-pill .tt');if(pt){var t=pillText();if(t!=null)pt.textContent=t}}
 /* ---------- theme: 'light' | 'dark' | 'auto' (auto follows the system) ---------- */
 DS.themePref=function(){if(Q.get('mode')==='dark'||Q.get('mode')==='light')return Q.get('mode');var t=null;try{t=localStorage.getItem('es-theme')}catch(e){}try{t=JSON.parse(t)}catch(e){}return t==='dark'||t==='light'?t:'auto'};
 DS.theme=function(){var p=DS.themePref();return p==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p};
@@ -153,3 +153,5 @@ DS.scrollTo=function(el,smooth){if(!el)return;var y=el.getBoundingClientRect().t
 DS.LN=function(n){return String(n)};
 DS.searchPH=function(){return DS.t('ابحث عن صف، وحدة، درس أو أداة…','Search for a grade, unit, lesson or tool…')};
 DS.links=DS.links||{};DS.links.waGroup='https://chat.whatsapp.com/D1CvIcqPdeSCn4QCreC4QY?s=cl&p=a&iam=2';
+
+D.addEventListener('ds:rendered',function(){if(DS.lang()!=='en')return;var m=D.getElementById('ds-main');if(!m)return;var w=D.createTreeWalker(m,NodeFilter.SHOW_TEXT,null);var n,ch=false;while((n=w.nextNode())){var s=n.nodeValue;if(s&&/[\u2196\u21aa\u2190]/.test(s)){n.nodeValue=s.replace(/\u2196/g,'\u2197').replace(/\u21aa/g,'\u21a9').replace(/\u2190/g,'\u2192');ch=true}}});
