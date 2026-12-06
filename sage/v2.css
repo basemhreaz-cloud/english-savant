@@ -7,3 +7,7 @@ html[data-theme=dark]{--ds-glass:#241A56;--ds-glass2:#2B2060;--ds-field:#2B2060}
 html[data-theme=light],:root{--ds-glass:#FFFFFF;--ds-glass2:#FFFFFF}
 html[data-theme] .ds-card,html[data-theme] .ds-row,html[data-theme] .ds-hero{box-shadow:0 2px 10px rgba(26,18,69,.06);-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-theme=dark] .ds-card,html[data-theme=dark] .ds-row,html[data-theme=dark] .ds-hero{box-shadow:none}
+/* Header pill: the logo wordmark is unreadable at 26px and bleeds over the title, so the pill shows the page title only. */
+html[data-theme] .ds-pill img{display:none}
+html[data-theme] .ds-pill .in{padding:0 18px;gap:0}
+html[data-theme] .ds-pill .tt{max-width:min(64vw,100%)}
