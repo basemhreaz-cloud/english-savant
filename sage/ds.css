@@ -271,3 +271,6 @@ html[data-theme=dark] .ds-select-list li.hl,html[data-theme=dark] .ds-select-lis
 
 /* ---------- bidi: blocks keep the page alignment, runs are isolated by bidi.js ---------- */
 bdi,code,kbd,samp,abbr{unicode-bidi:isolate}
+
+/* social links keep left-to-right: brand marks, not text */
+.ds-chips:has(a[href*="facebook.com"],a[href*="instagram.com"],a[href*="tiktok.com"],a[href*="youtube.com"]){direction:ltr}
