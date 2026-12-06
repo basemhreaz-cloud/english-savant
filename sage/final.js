@@ -37,7 +37,7 @@ DS.route('/final/:k',function(ctx){
     var h1=T(main,'h1'),h1en=h1.replace('المراجعة النهائية','Final review').replace(/·.*$/,'· '+GRADE[k][1]);
     var back=main.querySelector('.grade-back'),backT=back?back.textContent.replace(/[←→]/g,'').trim():'',backH=back?R(back.getAttribute('href')):'#/grades';
     var intro=[].filter.call(main.querySelectorAll(':scope > p'),function(p){return !p.closest('details')});
-    DS.title(h1,h1en);
+    DS.title('مراجعة نهائية','Final review');
     P={k:k,live:live,main:main};
     var crumbs=DS.ui.crumbs([['#/','الرئيسية','Home'],['#/grades','مناهج مصر','Egypt curriculum'],['#/grade/'+gid,GRADE[k][0],GRADE[k][1]],['',h1,h1en]]);
     var html=crumbs+'<header class="ds-hero sa-hero"><h1>'+DS.esc(DS.t(h1,h1en))+'</h1>'+intro.map(function(p){return '<p class="ds-sub">'+(p.querySelector('.es-ui-ar')?dual(p):DS.esc(DS.t(p.textContent.trim(),introEn(k,p.textContent.trim()))))+'</p>'}).join('')+'</header>';
