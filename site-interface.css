@@ -442,3 +442,5 @@ html:root:root:root:root:root:root:root:root:root body .workspace-head{border-ra
 /* Balanced headings and tidy paragraph endings. No size or spacing change. */
 h1,h2,h3,h4,h5,h6{text-wrap:balance}
 p,li,figcaption,blockquote{text-wrap:pretty}
+/* English mode: English blocks that sit inside a right-to-left container must read left to right, while Arabic text keeps its own direction. */
+html[data-interface-language="en"] [dir="rtl"] :is(h1,h2,h3,h4,p,li,a,small,span,strong,b,td,th,label,figcaption){direction:ltr;unicode-bidi:plaintext;text-align:start}
