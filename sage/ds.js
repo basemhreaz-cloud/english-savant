@@ -154,4 +154,5 @@ DS.LN=function(n){return String(n)};
 DS.searchPH=function(){return DS.t('ابحث عن صف، وحدة، درس أو أداة…','Search for a grade, unit, lesson or tool…')};
 DS.links=DS.links||{};DS.links.waGroup='https://chat.whatsapp.com/D1CvIcqPdeSCn4QCreC4QY?s=cl&p=a&iam=2';
 
-D.addEventListener('ds:rendered',function(){if(DS.lang()!=='en')return;var m=D.getElementById('ds-main');if(!m)return;var w=D.createTreeWalker(m,NodeFilter.SHOW_TEXT,null);var n,ch=false;while((n=w.nextNode())){var s=n.nodeValue;if(s&&/[\u2196\u21aa\u2190]/.test(s)){n.nodeValue=s.replace(/\u2196/g,'\u2197').replace(/\u21aa/g,'\u21a9').replace(/\u2190/g,'\u2192');ch=true}}});
+function ltrArrows(){if(DS.lang()!=='en')return;var m=D.getElementById('ds-main');if(!m)return;var w=D.createTreeWalker(m,NodeFilter.SHOW_TEXT,null);var n;while((n=w.nextNode())){var s=n.nodeValue;if(s&&/[\u2196\u21aa]/.test(s)){n.nodeValue=s.replace(/\u2196/g,'\u2197').replace(/\u21aa/g,'\u21a9')}}}
+D.addEventListener('ds:rendered',function(){setTimeout(ltrArrows,0);setTimeout(ltrArrows,400)});
