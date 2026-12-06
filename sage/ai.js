@@ -44,7 +44,7 @@ window.ESWrittenAI={attach:attach}})();
 /* Question pictures: if a picture is not served from this origin, retry once from the published site. */
 (function(){var B='https://basemhreaz-cloud.github.io/english-savant/';document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||i.dataset.retry)return;var s=i.getAttribute('src')||'';if(s&&!/^(https?:|data:|blob:|\/\/|\/)/.test(s)){i.dataset.retry='1';i.src=B+s}},true)})();
 /* Assessment pages follow the old pages: Latin digits in both languages (local override until the kit has LN()). */
-(function(){function patch(){if(!window.DS||DS.__ln)return;DS.__ln=1;var o=DS.num;DS.num=function(n,l){return /^#\/(final|exam|assess|quiz|tests)\//.test(location.hash)?(DS.LN?DS.LN(n):String(n)):o(n,l)}}patch();document.addEventListener('DOMContentLoaded',patch);window.addEventListener('load',patch)})();
+(function(){function patch(){if(!window.DS||DS.__ln)return;DS.__ln=1;var o=DS.num;DS.num=function(n,l){return o(n,l)}}patch();document.addEventListener('DOMContentLoaded',patch);window.addEventListener('load',patch)})();
 /* Titles that end with a stray "." in the old text: keep the char in the DOM, hide it visually. */
 document.addEventListener('ds:rendered',function(){document.querySelectorAll('h1').forEach(function(h){if(h.querySelector('.ds-sr-dot'))return;var n=h.lastChild;while(n&&n.lastChild)n=n.lastChild;if(n&&n.nodeType===3&&/\.\s*$/.test(n.nodeValue)){var m=/\.(\s*)$/.exec(n.nodeValue);n.nodeValue=n.nodeValue.slice(0,m.index);var s=document.createElement('span');s.className='ds-sr ds-sr-dot';s.textContent='.';n.parentNode.insertBefore(s,n.nextSibling)}})});
 /* Old test-p3 page lists these strings from its hidden review engine. */
