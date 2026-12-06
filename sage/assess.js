@@ -27,12 +27,12 @@ function R(h){ /* old links -> new routes */
   return '#/grades'}
 var AD='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/\d/g,function(d){return AD[d]})}
 function load(g){return cache[g]||(cache[g]=fetch('assess-'+g+'.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}))}
-var pending=null;
+var pending=null;function frag(n){function q(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})}return q(n+'.html').then(function(t){return t&&t.trim()?t:q('../'+n+'.html')})}
 DS.route('/assess/:g/:u',function(ctx){
   var g=ctx.params.g,u=ctx.params.u;
   if(!GRADE[g]||!/^[a-z0-9\-]+$/i.test(u)){DS.title('مش لاقيين الصفحة دي','Page not found');return DS.ui.empty('الصفحة دي مش موجودة.','This page does not exist.')}
   DS.tab('practice');
-  return Promise.all([load(g),fetch('assess-'+g+'-'+u+'.html',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})]).then(function(r){
+  return Promise.all([load(g),frag('assess-'+g+'-'+u)]).then(function(r){
     var d=r[0],un=d.units.find(function(x){return x.id===u});
     if(!un){DS.title('الوحدة لسه مش جاهزة','Not ready yet');return DS.ui.empty('الوحدة دي لسه مش جاهزة.','This unit is not ready yet.')}
     var doc=new DOMParser().parseFromString(r[1]||'<main></main>','text/html'),main=doc.querySelector('main')||doc.body;
