@@ -31,7 +31,7 @@ DS.route('/exam/:g/:u',function(ctx){
     if(!main.textContent.trim()||!r[1]||!r[1].length){DS.title('الاختبار لسه مش جاهز','Not ready yet');return DS.ui.empty('الاختبار ده لسه مش جاهز.','This test is not ready yet.')}
     var h1=T(main,'h1'),h1en=g==='p3'?'Unit '+n+' test and review':g==='p2'?'Unit '+n+' test':'Unit '+n+' test · '+cfg.title[1];
     var intro=[].filter.call(main.querySelectorAll(':scope > p'),function(p){return true}).map(function(p){return p.textContent.trim()});
-    DS.title(h1,h1en);
+    DS.title('امتحان','Exam');
     pending={g:g,n:n,cfg:cfg,items:r[1],ds:sec?sec.dataset:{}};
     return DS.ui.crumbs([['#/','الرئيسية','Home'],['#/grades','مناهج مصر','Egypt curriculum'],['#/grade/'+g,cfg.title[0],cfg.title[1]],[cfg.hub,'اختبارات الوحدات','Unit tests'],['',h1,h1en]])+
      '<header class="ds-hero sa-hero"><h1>'+DS.esc(DS.t(h1,h1en))+'</h1>'+(sec&&sec.textContent.trim()?'<p class="ds-sr">'+DS.esc(sec.textContent.trim())+'</p>':'')+intro.map(function(t){return '<p class="ds-sub">'+DS.esc(DS.t(t,t))+'</p>'}).join('')+'</header>'+
