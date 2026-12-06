@@ -171,7 +171,7 @@ function renderGeneric(pp){
     var doc=new DOMParser().parseFromString(html,'text/html'),m=doc.querySelector('main');if(!m)throw Error('m');
     var body=doc.body,label=body.dataset.navLabel||(doc.title||'').split(' | ')[0];
     var title=(m.querySelector('h1')||{}).textContent||label;
-    DS.title(title.replace(/([!?])\.$/,'$1'),L(title).replace(/([!?])\.$/,'$1'));
+    var _pl=/^teach-p1-r/.test(P)?['مراجعة','Revision']:/^(teach|explain)/.test(P)?['شرح','Lesson']:/(test|quiz|exam)/.test(P)?['امتحان','Exam']:/(video|lesson)/.test(P)?['فيديو الشرح','Video']:['شرح','Explanation'];DS.title(_pl[0],_pl[1]);
     var head='',main='',aside='',teach=false,sec;
     [].forEach.call(m.children,function(s){
       if(s.tagName!=='SECTION')return;
