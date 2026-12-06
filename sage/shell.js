@@ -11,7 +11,31 @@ DS.route('/page/:file',function(c){
  return '<p>'+DS.t('جارٍ فتح الصفحة…','Opening page…')+'</p>';
 });
 DS.route('/g/:g',function(c){setTimeout(function(){DS.go('#/grade/'+c.params.g)},0);return ''});
-DS.route('/search',function(){setTimeout(function(){DS.go('#/learn')},0);return ''});
+var SIDX=null,SIP=null;
+function siLoad(){if(SIP)return SIP;SIP=fetch('../search-index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []}).then(function(j){SIDX=j||[];return SIDX});return SIP}
+function siNorm(s){return String(s==null?'':s).toLowerCase().replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\s+/g,' ').trim()}
+function siHref(u){u=String(u||'');
+ if(/^watch\.html\?lesson=/.test(u))return '#/watch/'+u.split('lesson=')[1];
+ if(/^[a-z0-9][a-z0-9-]*\.html$/i.test(u))return '#/page/'+u;
+ return '#/page/'+u}
+DS.route('/search',function(){
+ DS.tab('practice');DS.title('\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639','Site search');
+ siLoad();
+ return '<div class="ds-hero"><h1>'+DS.t('\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639','Site search')+'</h1><p class="ds-sub">'+DS.t('\u0627\u0643\u062a\u0628 \u0643\u0644\u0645\u0629 \u0623\u0648 \u0627\u0633\u0645 \u0648\u062d\u062f\u0629 \u0623\u0648 \u0627\u0633\u0645 \u0635\u0641\u062d\u0629.','Type a word, a unit name or a page name.')+'</p><div class="ds-field"><input id="sr-q" type="search" autocomplete="off" placeholder="'+DS.t('\u0627\u0628\u062d\u062b\u2026','Search\u2026')+'" aria-label="'+DS.t('\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639','Site search')+'"></div></div><div id="sr-out" class="ds-stack" aria-live="polite"></div>';
+});
+D.addEventListener('input',function(e){
+ var t=e.target;if(!t||t.id!=='sr-q')return;
+ var out=D.getElementById('sr-out');if(!out)return;
+ var q=siNorm(t.value);
+ if(q.length<2){out.innerHTML='<p class="ds-sub">'+DS.t('\u0627\u0643\u062a\u0628 \u062d\u0631\u0641\u064a\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.','Type at least two letters.')+'</p>';return}
+ siLoad().then(function(list){
+  var hits=[];for(var i=0;i<list.length&&hits.length<40;i++){var it=list[i];if(siNorm(it.t+' '+it.k).indexOf(q)>-1)hits.push(it)}
+  if(!hits.length){out.innerHTML='<p class="ds-sub">'+DS.t('\u0645\u0641\u064a\u0634 \u0646\u062a\u0627\u064a\u062c \u0644\u0644\u0628\u062d\u062b \u062f\u0647.','No results for that search.')+'</p>';return}
+  var h='<p class="ds-sub">'+DS.num(hits.length)+' '+DS.t('\u0646\u062a\u064a\u062c\u0629','results')+'</p>';
+  hits.forEach(function(it){h+='<a class="ds-rowlink" href="'+siHref(it.u)+'"><span class="tx"><b>'+DS.esc(it.t||'')+'</b><small>'+DS.esc(it.y||'')+'</small></span><span aria-hidden="true">\u203a</span></a>'});
+  out.innerHTML=h;
+ });
+});
 DS.route('/map',function(){
  var link=document.createElement('a');link.href='https://www.google.com/maps/search/?api=1&query=30.829657%2C31.741781';
  setTimeout(function(){location.replace(link.href)},0);
