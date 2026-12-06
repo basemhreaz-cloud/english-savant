@@ -1,4 +1,4 @@
-/* ENGLISH SAVANT service worker - offline shell + runtime cache + optional inventory sync */const CACHE = 'english-savant-v107-pwa';
+/* ENGLISH SAVANT service worker - offline shell + runtime cache + optional inventory sync */const CACHE = 'english-savant-v108-pwa';
 const ROOT = '/english-savant/';
 const OFFLINE = ROOT + 'offline.html';
 const SHELL = [ROOT, ROOT + 'index.html', ROOT + 'offline.html', ROOT + 'manifest.webmanifest', ROOT + 'icons/icon-192.png', ROOT + 'icons/icon-512.png', ROOT + 'icons/apple-touch-icon.png', ROOT + 'assets/adults-logo.webp'];
@@ -77,11 +77,11 @@ async function networkFirst(event, request, fallbackToOffline) {
   const cache = await caches.open(CACHE);
   try {
     const preload = event.preloadResponse ? await event.preloadResponse : null;
-    const res = preload || await Promise.race([fetch(request), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 12000))]);
+    const res = preload || await Promise.race([fetch(new Request(request, { cache: 'reload' })), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 12000))]);
     if (res && res.ok) cache.put(request, res.clone());
     return res;
   } catch (e) {
-    const hit = await cache.match(request, { ignoreSearch: false }) || await cache.match(request, { ignoreSearch: true });
+    const hit = await cache.match(request) || await cache.match(request, { ignoreSearch: true });
     if (hit) return hit;
     if (fallbackToOffline) {
       const home = await cache.match(ROOT);
