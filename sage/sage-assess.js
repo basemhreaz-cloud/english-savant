@@ -34,7 +34,7 @@ function hub(key){
       case 'cards':out+='<div class="ds-grid sa-grid"'+(b.al?' role="group" aria-label="'+esc(L(b.al))+'"':'')+'>'+b.c.map(function(c){
         if(c.entry){return '<a class="ds-card sa-entry" href="'+esc(c.h||'#/')+'">'+ico(c.ic)+'<h3>'+esc(L(c.title))+'</h3>'+(c.sub?'<p class="ds-sub">'+esc(L(c.sub))+'</p>':'')+(c.more||[]).map(function(m){return '<p class="ds-sub">'+esc(L(m))+'</p>'}).join('')+(c.open?'<span class="sa-open">'+esc(L(c.open))+(/[\u2190\u2192]$/.test(L(c.open))?'':DS.icon('chev'))+'</span>':'')+'</a>'}
         var wrapA=!c.btn&&c.h;var o1=wrapA?'<a class="ds-card sa-card" href="'+esc(c.h)+'">':'<article class="ds-card sa-card">',o2=wrapA?'</a>':'</article>';
-        return o1+(c.tag?'<span class="ds-tag">'+esc(L(c.tag))+'</span>':'')+'<h3'+(c.ltr?' class="ds-ltr"':'')+'>'+esc(L(c.title))+'</h3>'+(c.sub?'<p class="ds-sub">'+esc(L(c.sub))+'</p>':'')+(c.more||[]).map(function(m){return '<p class="ds-sub">'+esc(L(m))+'</p>'}).join('')+(c.btn?'<a class="ds-btn ds-btn--block" href="'+esc(c.h||'#/')+'">'+esc(L(c.btn))+'</a>':'')+o2}).join('')+'</div>';break;
+        return o1+(c.tag?'<span class="ds-tag">'+esc(L(c.tag))+'</span>':'')+'<h3'+(c.ltr?' class="ds-ltr"':'')+'>'+esc(L(c.title))+'</h3>'+(c.sub?'<p class="ds-sub">'+esc(L(c.sub))+'</p>':'')+(c.more||[]).map(function(m){return '<p class="ds-sub">'+esc(L(m))+'</p>'}).join('')+(c.btn?'<a class="ds-btn ds-btn--block" href="'+esc(c.h||'#/')+'" aria-label="'+esc(L(c.btn)+': '+L(c.title))+'">'+esc(L(c.btn))+'</a>':'')+o2}).join('')+'</div>';break;
     }
   });
   if(gp)out+='</div>';
