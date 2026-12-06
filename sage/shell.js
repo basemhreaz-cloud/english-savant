@@ -1,6 +1,17 @@
 /* ENGLISH SAVANT sage shell: settings + practice tab routes, global handlers */
 (function(){
 var D=document;
+/* Preserve links emitted by older page families. Only local HTML pages are allowed. */
+DS.route('/page/:file',function(c){
+ var f=c.params.file;if(!/^[a-z0-9][a-z0-9-]*\.html$/i.test(f))return DS.ui.empty('الصفحة دي مش موجودة.','This page does not exist.');
+ var query=location.hash.indexOf('?')<0?'':location.hash.slice(location.hash.indexOf('?'));
+ var target=new URL('../'+f+query,location.href);
+ target.searchParams.set('lang',DS.lang());
+ setTimeout(function(){location.replace(target.href)},0);
+ return '<p>'+DS.t('جارٍ فتح الصفحة…','Opening page…')+'</p>';
+});
+/* The exercise engine uses .bad, while ux.css originally only displayed .no. */
+var feedbackStyle=D.createElement('style');feedbackStyle.textContent='.q-feed.bad{display:block;background:var(--ux-nobg);color:var(--ux-no)}';D.head.appendChild(feedbackStyle);
 DS.route('/practice',function(){setTimeout(function(){location.replace('../exam-generator.html')},0);return '<div class="ds-empty"><p>'+DS.t('جارٍ فتح التدريب…','Opening practice…')+'</p></div>'});
 DS.route('/me',function(){
  DS.tab('me');DS.title(DS.t('الإعدادات','Settings'),'Settings');
