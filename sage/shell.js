@@ -59,7 +59,7 @@ function k2load(u){
 function k2html(d,u,root){
  var un=d.unit||{},en=DS.lang()==='en';
  var primary=en?(un.title_en||un.title_ar):(un.title_ar||un.title_en);
- var sub=en?un.title_ar:un.title_en;
+ var sub=en?'':un.title_en;
  DS.title(un.title_ar||'KG2',un.title_en||un.title_ar||'KG2');
  var out=['<div class="ds-hero"><p class="ds-tag" dir="auto">'+k2esc(un.eyebrow||'')+'</p><h1>'+k2esc(primary||'')+'</h1>'+(sub?'<p class="ds-sub" dir="'+(en?'rtl':'ltr')+'">'+k2esc(sub)+'</p>':'')+'</div>'];
  var acts=(d.activities||[]).filter(function(a){return a.kind==='tap-words'&&a.words&&a.words.length});
