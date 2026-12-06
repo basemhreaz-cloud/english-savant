@@ -123,7 +123,7 @@ function watchRoute(ctx){
   function nb(x,ar,en,cls){return x?'<a class="ds-btn ds-btn--soft '+cls+'" href="#/watch/'+esc(x.id)+'"><span>'+esc(DS.t(ar,en))+'</span></a>':''}
   return DS.ui.crumbs(home)+'<header class="fam-head">'+backBtn+'<span class="ds-tag">'+esc(DS.t('تعلّم خطوة بخطوة','Learn step by step'))+'</span><h1 dir="auto">'+esc(l.title)+'</h1></header>'+
   '<div class="fam-watch"><div class="fam-pl"><div class="ds-video" id="fam-player">'+player(l).replace('&autoplay=1','').replace('?autoplay=1','')+'</div></div>'+
-  '<aside class="ds-card fam-info"><div class="ds-row"><span class="ds-tag">'+esc(part)+'</span>'+(gl?'<span class="ds-tag">'+esc(DS.t(gl,gle))+'</span>':'')+'</div>'+(l.duration?'<p>'+esc(DS.t('مدة الفيديو: ','Video duration: '))+ltr(l.duration)+'</p>':'')+(l.description?'<p>'+esc(DS.lang()==='en'&&DESC_EN[l.id]?DESC_EN[l.id]:l.description)+'</p>':'')+((prev||next)?'<div class="ds-row fam-pn">'+nb(prev,'الفيديو السابق','Previous video','')+nb(next,'الفيديو التالي','Next video','')+'</div>':'')+'</aside></div>';
+  '<aside class="ds-card fam-info"><div class="ds-row"><span class="ds-tag">'+esc(part)+'</span>'+(gl?'<span class="ds-tag">'+esc(DS.t(gl,gle))+'</span>':'')+'</div>'+(l.duration?'<p>'+esc(DS.t('مدة الفيديو: ','Video duration: '))+' '+ltr(l.duration)+'</p>':'')+(l.description?'<p>'+esc(DS.lang()==='en'&&DESC_EN[l.id]?DESC_EN[l.id]:l.description)+'</p>':'')+((prev||next)?'<div class="ds-row fam-pn">'+nb(prev,'الفيديو السابق','Previous video','')+nb(next,'الفيديو التالي','Next video','')+'</div>':'')+'</aside></div>';
  });
 }
 /* ---------- grades overview ---------- */
