@@ -42,8 +42,9 @@ function chrome(){
  pillText(true);
 }
 function pillText(first,force){var txt=ttl?DS.t(ttl[0],ttl[1]):'';if(!txt){for(var i=0;i<TABS.length;i++)if(TABS[i][0]===cur)txt=DS.t(TABS[i][2],TABS[i][3])}
- var inn=pill.querySelector('.in');if(txt===lastT&&pill.style.width){if(force){pill.style.width='max-content';pill.style.width=Math.ceil(inn.getBoundingClientRect().width)+2+'px'}return}lastT=txt;pill.classList.add('sw');setTimeout(function(){tt.textContent=txt;pill.style.width='max-content';pill.style.width=Math.ceil(inn.getBoundingClientRect().width)+2+'px';pill.classList.remove('sw')},first&&!pill.style.width?0:110)}
+ txt=pillCut(txt); var inn=pill.querySelector('.in');if(txt===lastT&&pill.style.width){if(force){pill.style.width='max-content';pill.style.width=Math.ceil(inn.getBoundingClientRect().width)+2+'px'}return}lastT=txt;pill.classList.add('sw');setTimeout(function(){tt.textContent=txt;pill.style.width='max-content';pill.style.width=Math.ceil(inn.getBoundingClientRect().width)+2+'px';pill.classList.remove('sw')},first&&!pill.style.width?0:110)}
 DS.tab=function(name){cur=name;if(dock){var h=tabsHtml();dock.innerHTML=h;rail.innerHTML=h}};
+function pillCut(s){s=String(s==null?'':s).replace(/\s+/g,' ').trim();if(s.length<=14)return s;var c=s.slice(0,13),sp=c.lastIndexOf(' ');if(sp>=5)c=c.slice(0,sp);c=c.replace(/[\s·,،.\-]+$/,'');return c+'…'}
 DS.title=function(ar,en){ttl=[ar,en==null?ar:en];if(pill)pillText();D.title=DS.t(ar,en)+' | ENGLISH SAVANT'};
 DS.toast=function(msg){var e=D.createElement('div');e.className='ds-toast';e.setAttribute('role','status');e.textContent=msg;D.body.appendChild(e);setTimeout(function(){e.remove()},2600)};
 /* ---------- UI builders (all return html strings) ---------- */
