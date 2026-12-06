@@ -30,6 +30,8 @@ D.addEventListener('ds:rendered',function(){
  var map={};[].forEach.call(D.querySelectorAll('a[href]'),function(a){var h=a.getAttribute('href');if(/^https:/.test(h)&&/facebook.com|instagram.com|tiktok.com|youtube.com/.test(h)){var name=(a.textContent||'').trim();if(name==='Facebook'||name==='Instagram'||name==='TikTok'||name==='YouTube')map[name]=h}});
  [].forEach.call(D.querySelectorAll('a:not([href])'),function(a){var name=(a.textContent||'').replace(/[↖↗]/g,'').trim();if(map[name]){a.href=map[name];a.target='_blank';a.rel='noopener'}});
 });
+/* map link opens in a new tab so the visitor keeps the app */
+D.addEventListener('ds:rendered',function(){[].forEach.call(D.querySelectorAll('a[href="#/map"]'),function(a){a.target='_blank';a.rel='noopener noreferrer'})});
 /* The exercise engine uses .bad, while ux.css originally only displayed .no. */
 var feedbackStyle=D.createElement('style');feedbackStyle.textContent='.q-feed.bad{display:block;background:var(--ux-nobg);color:var(--ux-no)}';D.head.appendChild(feedbackStyle);
 DS.route('/practice',function(){setTimeout(function(){location.replace('../exam-generator.html')},0);return '<div class="ds-empty"><p>'+DS.t('جارٍ فتح التدريب…','Opening practice…')+'</p></div>'});
