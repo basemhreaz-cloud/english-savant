@@ -129,7 +129,7 @@ function mountQuiz(root,key,info,base,hubLink){
       if(r.formIssue){var p3=document.createElement('p');p3.textContent=s('form')+q.answer;fb.appendChild(p3)}
       feed.appendChild(fb);
       if(animate&&window.ESFeedback)try{window.ESFeedback(r.ok,card)}catch(e){}
-      var exp=document.createElement('p');exp.className='sa-exp';exp.dir='auto';exp.textContent=(DS.lang()==='en'&&q.explanation_en)?q.explanation_en:q.explanation_ar;if(DS.lang()==='en'&&q.explanation_en)exp.dir='ltr';if(window.ESInterface&&window.ESInterface.bindExplanation)try{window.ESInterface.bindExplanation(exp,q)}catch(e){}
+      var exp=document.createElement('p');exp.className='sa-exp';exp.dir='auto';var exTxt=(DS.lang()==='en'&&q.explanation_en)?q.explanation_en:q.explanation_ar;exTxt=String(exTxt==null?'':exTxt).replace(/([!?؟])\s*\./g,'$1').replace(/\.\s*\./g,'.').replace(/\u061F\s*\u061F/g,'\u061F');exp.textContent=exTxt;if(DS.lang()==='en'&&q.explanation_en)exp.dir='ltr';if(window.ESInterface&&window.ESInterface.bindExplanation)try{window.ESInterface.bindExplanation(exp,q)}catch(e){}
       feed.appendChild(exp);next.disabled=group.some(function(x){return !answers.has(x.id)});
       if(r.selected!==undefined)controls.querySelectorAll('.ds-opt').forEach(function(b){var o=b.dataset.option;if(o===q.answer&&q.type!=='typein')b.classList.add('ok');else if(o===r.selected&&!r.ok)b.classList.add('bad')});
     }
