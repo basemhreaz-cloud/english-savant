@@ -78,7 +78,7 @@
   function asset(id, type) {
     const a = media.assets[id] || (pictureAudio == null ? void 0 : pictureAudio.assets[id]) || (letterAudio == null ? void 0 : letterAudio.assets[id]);
     if (!a || a.verified !== true || a.type !== type || !/^[a-f0-9]{64}$/i.test(a.sha256 || "")) return null;
-    if (/^assets\/kg1\/(?:u2|u3|u4|review|shared|picture-audio|letter-audio)\/[A-Za-z0-9_.-]+$/.test(a.src || "")) return a.src + "?v=" + a.sha256.slice(0, 12);
+    if (/^assets\/kg1\/(?:u2|u3|u4|review|shared|picture-audio|letter-audio)\/[A-Za-z0-9_.-]+$/.test(a.src || "")) return (location.pathname.indexOf("/sage/") > -1 ? "../" : "") + a.src + "?v=" + a.sha256.slice(0, 12);
     const s = a.inline_src || "";
     if (type === "image" && /^data:image\/(webp|png|svg\+xml);base64,/.test(s)) return s;
     if (type === "animation" && s.startsWith("data:video/mp4;base64,")) return s;
