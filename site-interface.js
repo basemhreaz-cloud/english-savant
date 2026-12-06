@@ -15,7 +15,7 @@ if(m=b.match(/^grade-(.+)$/))return '#/grade/'+m[1];
 if(m=b.match(/^lesson-assessment-(.+)$/)){var r3=m[1].match(/^(prep\d|[a-z]+\d+)/);if(r3)return '#/lesson-assess/'+r3[1]+'/'+m[1].slice(r3[1].length+1)}
 if(m=b.match(/^lesson-assessments-(.+)$/))return '#/lesson-assess/'+m[1];
 if(m=b.match(/^sa-(.+)$/))return '#/sa/'+m[1];
-if(b==='about')return '#/';
+if(b==='about')return '#/about';
 if(b==='articles')return '#/articles';
 if(m=b.match(/^article-(.+)$/))return '#/article/'+m[1];
 if(b==='image-credits')return '#/credits';if(b==='lessons')return '#/explain/lessons';if(b==='translator')return '#/translator';if(b==='saudi')return '#/saudi';if(b==='quiz')return '#/quiz';
