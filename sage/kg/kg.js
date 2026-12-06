@@ -11,7 +11,7 @@ var OLD={"نتعلّم واحدة واحدة": "Learn one step at a time", "أن
 var OLDP=[];(function(){for(var a in OLD){if(/\d/.test(a)&&/\d/.test(OLD[a])){var an=a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\d+/g,'(\\d+)');var k=0;var en=OLD[a].replace(/\d+/g,function(){return '$'+(++k)});try{OLDP.push([new RegExp('^'+an+'$'),en])}catch(e){}}}})();
 var t=function(ar,en){if(DS.lang()==='en'){var k=String(ar).trim();if(OLD[k])return OLD[k];if(OLD['@aria-label: '+k])return OLD['@aria-label: '+k].replace(/^@aria-label: /,'')}return DS.t(ar,en)};
 
-var BASE=function(){return (new URLSearchParams(location.search).get('base')||'')};
+var BASE=function(){return (new URLSearchParams(location.search).get('base')||'../')};
 /* ---------- css ---------- */
 (function(){var l=D.createElement('link');l.rel='stylesheet';l.href=DIR+'kg.css';D.head.appendChild(l)})();
 /* ---------- asset rebase shim (only when ?base= is set; production serves assets next to the shell) ---------- */
