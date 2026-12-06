@@ -27,3 +27,8 @@ var S=[["المنهج السعودي","Saudi curriculum"],["الجزء الأو�
 function fix(){if(!en())return;var t=document.querySelector(".es-language-toggle");if(t){t.setAttribute("aria-label","Switch language to Arabic");t.setAttribute("title","Switch language")}
 var els=document.querySelectorAll(".tag,.eyebrow,.chip,.crumbs,.ds-tag,.label,small,.es-meta,.meta,.badge");[].forEach.call(els,function(e){if(e.children.length)return;var x=e.textContent,o=x;S.forEach(function(p){x=x.split(p[0]).join(p[1])});x=x.replace(/الدرس\s*(\d+)/g,"Lesson $1");if(x!==o)e.textContent=x})}
 document.addEventListener("DOMContentLoaded",fix);setTimeout(fix,700);setTimeout(fix,2200);setTimeout(fix,4000)})();
+/* English mode: keep the language control's name English even when the page rewrites it. */
+(function(){function en(){var d=document.documentElement.getAttribute("data-interface-language");if(!d){try{d=localStorage.getItem("es-interface-language")}catch(e){d="ar"}}return d==="en"}
+function fix(){if(!en())return;var t=document.querySelector(".es-language-toggle");if(!t)return;var v=t.getAttribute("aria-label")||"";if(/[\u0600-\u06FF]/.test(v)){t.setAttribute("aria-label","Switch language to Arabic");t.setAttribute("title","Switch language")}}
+try{new MutationObserver(fix).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["aria-label"]})}catch(e){}
+document.addEventListener("DOMContentLoaded",fix);setInterval(fix,1500);})();
