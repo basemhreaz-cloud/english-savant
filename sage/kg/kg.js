@@ -67,7 +67,7 @@ function glyphNode(ch){
  var s=D.createElement('span');s.className='kg-glyph';
  if(STEP[ch]){s.className+=' step';s.setAttribute('aria-hidden','true');s.dataset.n=DS.num(STEP[ch]);var w=D.createElement('span');w.className='ds-sr';w.textContent=ch;var f=D.createDocumentFragment();f.append(w,s);return f}
  var ic=ICON[ch];
- if(ic){s.innerHTML=DS.icon(ic);if(ch==='\u{1F50A}'){s.setAttribute('role','img');s.setAttribute('aria-label','Listen')}else s.setAttribute('aria-hidden','true');if(ch==='\u2190')s.className+=' flip';if(ch==='\u2192')s.className+=' flip';var w2=D.createElement('span');w2.className='ds-sr';w2.textContent=ch;if(ch==='\u{1F50A}')w2.setAttribute('aria-hidden','true');var f2=D.createDocumentFragment();f2.append(w2,s);return f2}
+ if(ic){s.innerHTML=DS.icon(ic);if(ch==='\u{1F50A}'){s.setAttribute('role','img');s.setAttribute('aria-label',DS.lang()==='en'?'Listen':'استمع')}else s.setAttribute('aria-hidden','true');if(ch==='\u2190')s.className+=' flip';if(ch==='\u2192')s.className+=' flip';var w2=D.createElement('span');w2.className='ds-sr';w2.textContent=ch;if(ch==='\u{1F50A}')w2.setAttribute('aria-hidden','true');var f2=D.createDocumentFragment();f2.append(w2,s);return f2}
  var w3=D.createElement('span');w3.className='ds-sr';w3.textContent=ch;return w3;
 }
 function deglyph(root){
@@ -76,6 +76,7 @@ function deglyph(root){
  list.forEach(function(n){var parts=n.nodeValue.split(GL),f=D.createDocumentFragment();parts.forEach(function(p,i){if(!p)return;if(i%2)f.appendChild(glyphNode(p));else f.appendChild(D.createTextNode(p))});n.parentNode.replaceChild(f,n)});
  root.querySelectorAll('[aria-label]').forEach(function(e){var a=e.getAttribute('aria-label');if(GL.test(a))e.setAttribute('aria-label',a.replace(new RegExp(GL.source,'gu'),'').replace(/\s+/g,' ').trim())});
 }
+function unitLabelDedupe(root){try{var eu=root.querySelector('.eyebrow#unit-count'),cu=root.querySelector('.kg-units [aria-current="true"]');if(eu&&cu&&eu.textContent.replace(/\s+/g,' ').trim()===cu.textContent.replace(/\s+/g,' ').trim())eu.style.display='none'}catch(e){}}
 function dropdowns(root){
  root.querySelectorAll('select:not([data-ds-select])').forEach(function(s){s.setAttribute('data-ds-select','')});
  DS.select.enhance(root);
@@ -95,7 +96,7 @@ function translate(root){
  if(DS.lang()!=='en')return;
  var w=D.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,list=[];while((n=w.nextNode()))if(/[\u0600-\u06FF]/.test(n.nodeValue)&&!(function(){var c=n.parentNode.closest('[lang=en]');return c&&root.contains(c)})()&&!n.parentNode.closest('.ds-sr,option,script'))list.push(n);
  list.forEach(function(n){var r=tr(n.nodeValue);if(r!=null&&r!==n.nodeValue)n.nodeValue=r});
- root.querySelectorAll('[aria-label]').forEach(function(e){var a=e.getAttribute('aria-label');if(/^اسمع معنى .* بالعربي وبعده الكلمة بالإنجليزي$/.test(a)){e.setAttribute('title',a);e.setAttribute('aria-label','Listen');return}if(!/[\u0600-\u06FF]/.test(a))return;if(/^(اسمع: |اختيار \d+$|اختيار اللعبة$)/.test(a))return;var ok=OLD['@aria-label: '+a],r=ok?ok.replace(/^@aria-label: /,''):tr(a);if(r)e.setAttribute('aria-label',r)});
+ root.querySelectorAll('[aria-label]').forEach(function(e){var a=e.getAttribute('aria-label');if(/^اسمع معنى .* بالعربي وبعده الكلمة بالإنجليزي$/.test(a)){e.setAttribute('title',a);e.setAttribute('aria-label',DS.lang()==='en'?'Listen':'استمع');return}if(!/[\u0600-\u06FF]/.test(a))return;if(/^(اسمع: |اختيار \d+$|اختيار اللعبة$)/.test(a))return;var ok=OLD['@aria-label: '+a],r=ok?ok.replace(/^@aria-label: /,''):tr(a);if(r)e.setAttribute('aria-label',r)});
  root.querySelectorAll('select option').forEach(function(o){if(/[\u0600-\u06FF]/.test(o.textContent)){var r=tr(o.textContent);if(r)o.textContent=r}});
 }
 function fbTone(root){root.querySelectorAll('.kg-check-feedback,.feedback,#feedback').forEach(function(e){var t=e.textContent.trim();e.classList.toggle('retry',/^\u21bb/.test(t));var g=e.querySelector('.kg-glyph');if(g)g.classList.add('kg-dup')})}
@@ -105,7 +106,7 @@ function optsSr(root){var tt=DS.lang()==='en'?'Choose a short section:':'نخت�
 var mo=null,busy=false;
 function watch(root){
  if(mo)mo.disconnect();var q=false;
- function run(){q=false;busy=true;try{root.querySelectorAll('.kg-check-guide:not([data-o])').forEach(function(g){g.setAttribute('data-o',g.textContent.replace(/\s+/g,' ').trim())});deglyph(root);dropdowns(root);translate(root);optsSr(root);guideSr(root);root.querySelectorAll('.kg-check-listen').forEach(function(b){[].forEach.call(b.childNodes,function(n){if(n.nodeType===3&&/^\s|\s$/.test(n.nodeValue))n.nodeValue=n.nodeValue.trim()})});root.querySelectorAll('[aria-label]').forEach(function(e){var a=e.getAttribute('aria-label');if(/^اسمع معنى .* بالعربي وبعده الكلمة بالإنجليزي$/.test(a)){e.setAttribute('title',a);e.setAttribute('aria-label','Listen')}});bidi(root)}catch(e){console.error('kgrun',e&&e.message)}busy=false}
+ function run(){q=false;busy=true;try{root.querySelectorAll('.kg-check-guide:not([data-o])').forEach(function(g){g.setAttribute('data-o',g.textContent.replace(/\s+/g,' ').trim())});deglyph(root);dropdowns(root);translate(root);optsSr(root);guideSr(root);try{unitLabelDedupe(root)}catch(e){}root.querySelectorAll('.kg-check-listen').forEach(function(b){[].forEach.call(b.childNodes,function(n){if(n.nodeType===3&&/^\s|\s$/.test(n.nodeValue))n.nodeValue=n.nodeValue.trim()})});root.querySelectorAll('[aria-label]').forEach(function(e){var a=e.getAttribute('aria-label');if(/^اسمع معنى .* بالعربي وبعده الكلمة بالإنجليزي$/.test(a)){e.setAttribute('title',a);e.setAttribute('aria-label',DS.lang()==='en'?'Listen':'استمع')}});bidi(root)}catch(e){console.error('kgrun',e&&e.message)}busy=false}
  mo=new MutationObserver(function(){if(busy||q)return;q=true;requestAnimationFrame(run)});
  mo.observe(root,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['value','selected']});run();
 }
