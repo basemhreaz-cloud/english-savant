@@ -212,7 +212,7 @@ function uxHtml(h){
 ESX.install=function(DS){
  function route(kind){return function(ctx){
   var file=(kind==='unit'?'unit-':'practice-')+ctx.params.key+'.html';
-  return (window.ES_OLDEN&&window.ES_SIOE?Promise.resolve():Promise.all([load('olden.js'),load('olden2.js')])).then(function(){return fetch(BASE+'frag/'+file+'.json')}).then(function(r){if(!r.ok)throw 404;return r.json()}).then(function(F){
+  return (lang()!=='en'||(window.ES_OLDEN&&window.ES_SIOE)?Promise.resolve():Promise.all([load('olden.js'),load('olden2.js')])).then(function(){return fetch(BASE+'frag/'+file+'.json')}).then(function(r){if(!r.ok)throw 404;return r.json()}).then(function(F){
    DS.tab('practice');
    var t=(F.title||'').replace(/\s*\|.*$/,'');
    DS.title(iso(t),iso(ESX.T(t)));
