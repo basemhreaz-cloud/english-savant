@@ -78,6 +78,7 @@ DS.route('/translator',function(){DS.tab('practice');DS.title('المترجم','
     root.querySelector('#tr-grade').innerHTML=opts(GRADES,state.grade);
     root.querySelector('#tr-aidir').innerHTML=opts(DIRS,state.dir);
     paintPhrase(root);
+    if(DS.select)DS.select.enhance(root);
     root.querySelector('#tr-dir').onchange=function(e){state.dir=e.target.value;state.idx=0;paintPhrase(root)};
     root.querySelector('#tr-phrase').onchange=function(e){state.idx=Number(e.target.value);paintPhrase(root)};
     root.querySelector('#tr-speak').onclick=function(){var p=PHRASES[state.idx]||PHRASES[0];speak(p[0],this)};
@@ -105,16 +106,16 @@ DS.route('/translator',function(){DS.tab('practice');DS.title('المترجم','
     '<h1>'+h(tx('معنى تفهمه. وجملة تستخدمها.','A meaning you understand, a sentence you can use.'))+'</h1>'+
     '<p class="tr-lead">'+h(tx('ترجمة كلمات وجمل دراسية بين العربي والإنجليزي، مع ملاحظات قصيرة تساعدك تفهم المعنى. والعبارات الجاهزة متاحة تحت.','Translate study words and sentences between Arabic and English, with short notes that help you understand the meaning. Ready-made phrases are below.'))+'</p>'+
     '<section class="tr-card"><h2>'+h(tx('العبارات الجاهزة','Ready-made phrases'))+'</h2>'+
-      '<div class="tr-bar"><div><label for="tr-dir">'+h(tx('اتجاه الترجمة','Direction'))+'</label><select id="tr-dir"></select></div>'+
-      '<div><label for="tr-phrase">'+h(tx('العبارة','Phrase'))+'</label><select id="tr-phrase"></select></div></div>'+
+      '<div class="tr-bar"><div><label for="tr-dir">'+h(tx('اتجاه الترجمة','Direction'))+'</label><select id="tr-dir" data-ds-select></select></div>'+
+      '<div><label for="tr-phrase">'+h(tx('العبارة','Phrase'))+'</label><select id="tr-phrase" data-ds-select></select></div></div>'+
       '<div class="tr-out" id="tr-out"></div>'+
       '<div class="tr-actions"><button type="button" class="tr-btn" id="tr-speak">'+h(tx('اسمع','Listen'))+'</button><button type="button" class="tr-btn tr-btn-2" id="tr-copy">'+h(tx('انسخ','Copy'))+'</button></div>'+
     '</section>'+
     '<section class="tr-card"><h2>'+h(tx('ترجمة تفهمها','A translation you understand'))+'</h2>'+
       '<p class="tr-note2">'+h(tx('بالذكاء الاصطناعي · من غير حساب ولا تسجيل · وبيانات الطلبة مش بتتخزّن عندنا.','AI-powered · no account and no sign-up · student details are not stored with us.'))+'</p>'+
       '<form id="tr-form">'+
-        '<div class="tr-bar"><div><label for="tr-grade">'+h(tx('الصف','Grade'))+'</label><select id="tr-grade" name="grade"></select></div>'+
-        '<div><label for="tr-aidir">'+h(tx('الاتجاه','Direction'))+'</label><select id="tr-aidir" name="direction"></select></div></div>'+
+        '<div class="tr-bar"><div><label for="tr-grade">'+h(tx('الصف','Grade'))+'</label><select id="tr-grade" name="grade" data-ds-select></select></div>'+
+        '<div><label for="tr-aidir">'+h(tx('الاتجاه','Direction'))+'</label><select id="tr-aidir" name="direction" data-ds-select></select></div></div>'+
         '<label class="tr-lab" for="tr-text">'+h(tx('النص','Text'))+'</label>'+
         '<textarea id="tr-text" name="text" rows="5" maxlength="1200" required spellcheck="false" autocomplete="off" dir="auto" placeholder="'+h(tx('اكتب كلمة أو جملة للتعلّم، بدون أي أسماء أو بيانات شخصية','Write a word or sentence to learn, without any names or personal details'))+'"></textarea>'+
         '<p class="tr-fine">'+h(tx('لا تكتب اسمك أو أسماء طلاب أو أرقام هواتف. اكتب نصًا دراسيًا فقط.','Do not write your name, student names or phone numbers. Study text only.'))+'</p>'+
