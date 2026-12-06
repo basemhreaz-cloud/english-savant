@@ -269,8 +269,5 @@ html[data-theme=dark] .ds-select-list li.hl,html[data-theme=dark] .ds-select-lis
 .ds-crumbs a.ell:not(:last-child),.ds-crumbs a:first-child:not(:last-child){min-width:44px;flex-shrink:0;justify-content:center}
 .ds-sr[data-ds=mini]>span{display:block}
 
-/* ---------- bidi: every run keeps its own direction ---------- */
-:is(p,li,dd,dt,td,th,h1,h2,h3,h4,h5,h6,figcaption,blockquote,label,button,option,summary){unicode-bidi:plaintext}
-a,button,.ds-pill .tt,.ds-toast,.ds-card{unicode-bidi:plaintext}
-input,textarea{unicode-bidi:plaintext}
+/* ---------- bidi: blocks keep the page alignment, runs are isolated by bidi.js ---------- */
 bdi,code,kbd,samp,abbr{unicode-bidi:isolate}
