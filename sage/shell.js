@@ -88,6 +88,25 @@ D.addEventListener('click',function(e){
  if(!sa&&!sb){DS.toast(DS.t('\u0627\u0644\u0635\u0648\u062a \u0645\u0634 \u0645\u062a\u0627\u062d \u0644\u0644\u0646\u0634\u0627\u0637 \u062f\u0647','Audio is not available for this activity'));return}
  DS.say(sa).then(function(){return DS.say(sb)}).then(function(){if(lbl)DS.toast(lbl)}).catch(function(){DS.toast(DS.t('\u0627\u0644\u0635\u0648\u062a \u0645\u0634 \u0645\u062a\u0627\u062d','Audio is not available'))});
 });
+
+/* KG2 unit lessons in the shell: linked from the KG2 page, rendered by the /kg/2/u/:unit route */
+D.addEventListener('ds:rendered',function(){
+ if((location.hash||'#/')!=='#/kg/2')return;
+ var main=D.getElementById('ds-main');
+ if(!main||main.querySelector('.k2-units'))return;
+ var U=[['kg2-t1-u2','\u064a\u0644\u0627 \u0646\u0644\u0628\u0633!',"Let's Get Dressed!"],
+        ['kg2-t1-u3','\u0623\u0633\u0628\u0648\u0639\u064a!','My Week!'],
+        ['kg2-t1-u4','\u064a\u0648\u0645\u064a \u0627\u0644\u0645\u0634\u063a\u0648\u0644!','My Busy Day!'],
+        ['kg2-t1-review','\u0645\u0631\u0627\u062c\u0639\u0629','Review']];
+ var en=DS.lang()==='en';
+ var h='<section class="ds-stack k2-units"><h2>'+DS.t('\u062f\u0631\u0648\u0633 \u0627\u0644\u0648\u062d\u062f\u0629','Unit lessons')+'</h2>';
+ U.forEach(function(u){
+  var b=en?u[2]:u[1],s=en?u[1]:u[2];
+  h+='<a class="ds-rowlink" href="#/kg/2/u/'+u[0]+'"><span class="tx"><b>'+b+'</b><small dir="'+(en?'rtl':'ltr')+'">'+s+'</small></span><span aria-hidden="true">\u203a</span></a>';
+ });
+ h+='</section>';
+ main.insertAdjacentHTML('afterbegin',h);
+});
 D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-es-set]');if(!t)return;var p=t.getAttribute('data-es-set').split(':');if(p[0]==='theme')DS.setTheme(p[1]);else DS.setLang(p[1]);if(location.hash==='#/me'){D.dispatchEvent(new Event('hashchange'));window.dispatchEvent(new HashChangeEvent('hashchange'))}});
 })();
 
