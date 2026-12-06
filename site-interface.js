@@ -18,7 +18,7 @@ if(m=b.match(/^sa-(.+)$/))return '#/sa/'+m[1];
 if(b==='about')return '#/';
 if(b==='articles')return '#/articles';
 if(m=b.match(/^article-(.+)$/))return '#/article/'+m[1];
-if(b==='image-credits')return '#/credits';if(b==='lessons')return '#/explain/lessons';if(b==='translator')return '#/translator';
+if(b==='image-credits')return '#/credits';if(b==='lessons')return '#/explain/lessons';if(b==='translator')return '#/translator';if(b==='saudi')return '#/saudi';if(b==='quiz')return '#/quiz';
 if(['tools','resources','download','privacy','learn','courses','booklets','results','adults','grades'].indexOf(b)>-1)return '#/'+b;
 if(b==='kg1')return '#/kg/1';
 if(b==='kg2')return '#/kg/2';
@@ -27,7 +27,7 @@ return null}
 try{(function(){var p=location.pathname;if(p.indexOf('/sage/')>-1)return;
 var f=p.slice(p.lastIndexOf('/')+1);if(!/\.html$/i.test(f))return;
 var b=f.replace(/\.html$/i,'');
-var skip={index:1,classic:1,'404':1,offline:1,assistant:1,'exam-generator':1,quiz:1,saudi:1,watch:1,'kg2-unit':1,'p1-explanation-check':1};
+var skip={index:1,classic:1,'404':1,offline:1,assistant:1,'exam-generator':1,watch:1,'kg2-unit':1,'p1-explanation-check':1};
 var retire={classic:1,'404':1,offline:1,assistant:1,'exam-generator':1,'kg2-unit':1,'p1-explanation-check':1};if(retire[b]){location.replace('sage/index.html');return}if(/^teach-/.test(b)){location.replace('sage/index.html#/explain/'+b);return}if(skip[b]||/^teach-/.test(b)||/^google[0-9a-f]+$/i.test(b))return;
 var r=esRoute(b);if(!r)return;
 location.replace('sage/index.html'+r)})()}catch(e){}
