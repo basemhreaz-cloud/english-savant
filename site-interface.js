@@ -21,3 +21,9 @@ function fix(){if(busy||!isEN())return;var t=document.title;if(!t||!/[\u0600-\u0
 try{new MutationObserver(fix).observe(document.querySelector("title")||document.head,{childList:true,subtree:true,characterData:true})}catch(e){}
 document.addEventListener("DOMContentLoaded",fix);setTimeout(fix,400);setTimeout(fix,1500);setTimeout(fix,3500);
 })();
+/* English mode: mixed Arabic/English label chips, and the language control's name. */
+(function(){function en(){var d=document.documentElement.getAttribute("data-interface-language");if(!d){try{d=localStorage.getItem("es-interface-language")}catch(e){d="ar"}}return d==="en"}
+var S=[["المنهج السعودي","Saudi curriculum"],["الجزء الأول","Part 1"],["الجزء الثاني","Part 2"],["الجزء الثالث","Part 3"]];
+function fix(){if(!en())return;var t=document.querySelector(".es-language-toggle");if(t){t.setAttribute("aria-label","Switch language to Arabic");t.setAttribute("title","Switch language")}
+var els=document.querySelectorAll(".tag,.eyebrow,.chip,.crumbs,.ds-tag,.label,small,.es-meta,.meta,.badge");[].forEach.call(els,function(e){if(e.children.length)return;var x=e.textContent,o=x;S.forEach(function(p){x=x.split(p[0]).join(p[1])});x=x.replace(/الدرس\s*(\d+)/g,"Lesson $1");if(x!==o)e.textContent=x})}
+document.addEventListener("DOMContentLoaded",fix);setTimeout(fix,700);setTimeout(fix,2200);setTimeout(fix,4000)})();
