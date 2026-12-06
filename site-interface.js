@@ -5,7 +5,7 @@ if(m=b.match(/^course-(.+)$/))return '#/course/'+m[1];
 if(m=b.match(/^assessments-(.+)$/))return '#/assess/'+m[1];
 if(m=b.match(/^extra-assessments-(.+)$/))return '#/assess/'+m[1]+'/extra';
 if(m=b.match(/^ministry-assessments-(.+)$/))return '#/assess/'+m[1]+'/ministry';
-if(m=b.match(/^assess-(.+)$/)){var r=m[1].match(/^(sa-[gm]\d|[a-z]+\d+)/);if(r)return '#/assess/'+r[1]+'/'+m[1].slice(r[1].length+1)}
+if(m=b.match(/^assess-(sa-g[1-6])-review$/))return '#/quiz/'+m[1];if(m=b.match(/^assess-(.+)$/)){var r=m[1].match(/^(sa-[gm]\d|[a-z]+\d+)/);if(r)return '#/assess/'+r[1]+'/'+m[1].slice(r[1].length+1)}
 if(m=b.match(/^explain-(.+)$/)){var r2=m[1].match(/^(sa-[gm]\d|[a-z]+\d+)/);if(r2)return '#/explain/'+r2[1]+'/'+m[1].slice(r2[1].length+1)}
 if(m=b.match(/^practice-(.+)$/))return '#/practice/'+m[1];
 if(m=b.match(/^test-(.+)$/))return '#/tests/'+m[1];
