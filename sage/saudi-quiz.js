@@ -69,7 +69,7 @@ DS.route('/quiz',function(){
   DS.tab('practice');DS.title('الاختبارات','Quizzes');
   return CSS+'<div class="ds-stack hb-root" id="qz-root"><div class="hb-scrim" aria-hidden="true"></div>'+
    '<h1>'+h(tx('اختبر نفسك','Test yourself'))+'</h1>'+
-   '<p class="hb-meta">'+h(tx('١٥ اختبار قصير جاهز: ابتدائي وإعدادي والمنهج السعودي. كل اختبار بأسئلة تفاعلية وتصحيح فوري.','Fifteen short tests ready: primary, preparatory and the Saudi curriculum. Each one with instant marking.'))+'</p>'+
+   '<p class="hb-meta">'+h(tx(num(QZ.length)+' اختبار قصير جاهز: ابتدائي وإعدادي والمنهج السعودي. كل اختبار بأسئلة تفاعلية وتصحيح فوري.',QZ.length+' short tests ready: primary, preparatory and the Saudi curriculum. Each one with instant marking.'))+'</p>'+
    '<div class="hb-grid">'+QZ.map(qzCard).join('')+'</div></div>';
 });
 })();
