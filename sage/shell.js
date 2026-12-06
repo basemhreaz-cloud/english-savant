@@ -10,6 +10,26 @@ DS.route('/page/:file',function(c){
  setTimeout(function(){location.replace(target.href)},0);
  return '<p>'+DS.t('جارٍ فتح الصفحة…','Opening page…')+'</p>';
 });
+DS.route('/g/:g',function(c){setTimeout(function(){DS.go('#/grade/'+c.params.g)},0);return ''});
+DS.route('/search',function(){setTimeout(function(){DS.go('#/learn')},0);return ''});
+DS.route('/map',function(){
+ var link=document.createElement('a');link.href='https://www.google.com/maps/search/?api=1&query=30.829657%2C31.741781';
+ setTimeout(function(){location.replace(link.href)},0);
+ return '<p>'+DS.t('جارٍ فتح العنوان…','Opening address…')+'</p>';
+});
+DS.route('/kg/2/u/:unit',function(c){
+ var u=c.params.unit;
+ if(u==='kg2-t1-u1'){setTimeout(function(){DS.go('#/kg/2')},0);return ''}
+ if(!/^kg2-t1-(u[2-4]|review)$/.test(u))return DS.ui.empty('الوحدة دي مش موجودة.','This unit does not exist.');
+ setTimeout(function(){location.replace('../kg2-unit.html?unit='+encodeURIComponent(u)+'&lang='+DS.lang())},0);
+ return '<p>'+DS.t('جارٍ فتح الأنشطة…','Opening activities…')+'</p>';
+});
+D.addEventListener('ds:rendered',function(){
+ if(location.hash!=='#/'&&location.hash!=='')return;
+ var social=[].slice.call(D.querySelectorAll('.ds-hero a[href]'));
+ var map={};[].forEach.call(D.querySelectorAll('a[href]'),function(a){var h=a.getAttribute('href');if(/^https:/.test(h)&&/facebook.com|instagram.com|tiktok.com|youtube.com/.test(h)){var name=(a.textContent||'').trim();if(name==='Facebook'||name==='Instagram'||name==='TikTok'||name==='YouTube')map[name]=h}});
+ [].forEach.call(D.querySelectorAll('a:not([href])'),function(a){var name=(a.textContent||'').replace(/[↖↗]/g,'').trim();if(map[name]){a.href=map[name];a.target='_blank';a.rel='noopener'}});
+});
 /* The exercise engine uses .bad, while ux.css originally only displayed .no. */
 var feedbackStyle=D.createElement('style');feedbackStyle.textContent='.q-feed.bad{display:block;background:var(--ux-nobg);color:var(--ux-no)}';D.head.appendChild(feedbackStyle);
 DS.route('/practice',function(){setTimeout(function(){location.replace('../exam-generator.html')},0);return '<div class="ds-empty"><p>'+DS.t('جارٍ فتح التدريب…','Opening practice…')+'</p></div>'});
@@ -25,3 +45,4 @@ DS.route('/me',function(){
 });
 D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-es-set]');if(!t)return;var p=t.getAttribute('data-es-set').split(':');if(p[0]==='theme')DS.setTheme(p[1]);else DS.setLang(p[1]);if(location.hash==='#/me'){D.dispatchEvent(new Event('hashchange'));window.dispatchEvent(new HashChangeEvent('hashchange'))}});
 })();
+
