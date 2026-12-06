@@ -18,7 +18,7 @@ if(m=b.match(/^sa-(.+)$/))return '#/sa/'+m[1];
 if(b==='about')return '#/';
 if(b==='articles')return '#/articles';
 if(m=b.match(/^article-(.+)$/))return '#/article/'+m[1];
-if(b==='image-credits')return '#/credits';if(b==='lessons')return '#/explain/lessons';if(b==='translator')return '#/translator';if(b==='saudi')return '#/saudi';if(b==='quiz')return '#/quiz';
+if(b==='image-credits')return '#/credits';if(b==='unit-exam-p3-u6')return '#/exam/p3/u6';if(b==='lessons')return '#/explain/lessons';if(b==='translator')return '#/translator';if(b==='saudi')return '#/saudi';if(b==='quiz')return '#/quiz';
 if(['tools','resources','download','privacy','learn','courses','booklets','results','adults','grades'].indexOf(b)>-1)return '#/'+b;
 if(b==='kg1')return '#/kg/1';
 if(b==='kg2')return '#/kg/2';
