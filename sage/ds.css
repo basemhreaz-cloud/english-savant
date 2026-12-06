@@ -277,3 +277,16 @@ bdi,code,kbd,samp,abbr{unicode-bidi:isolate}
 
 /* visually-hidden text stays inside the viewport in RTL (no 1px sideways scroll) */
 .ds-sr{left:0!important;right:auto!important;margin:0!important}
+
+
+/* legacy class names (q-feed, opt, …) keep the design system's shape inside the shell */
+.ds-feedback.q-feed,.ds-feedback.final-grade-result{border-radius:var(--ds-r-md)!important;border-style:solid!important}
+.ds-feedback .sa-i,.ds-feedback>svg{display:none!important}
+.ds-opt.opt,.ds-opt.opt.sel,.ds-opt.opt[aria-pressed=true]{border-radius:var(--ds-r-md)!important;border-style:solid!important;background:var(--ds-field)!important;border-color:var(--ds-edge)!important;color:var(--ds-ink)!important}
+.ds-opt.opt .k{border-radius:var(--ds-r-xs)!important;background:var(--ds-soft)!important;color:var(--ds-acc)!important}
+.ds-opt.opt[aria-pressed=true],.ds-opt.opt.sel{border-color:var(--ds-acc)!important;background:var(--ds-soft)!important}
+.ds-opt.opt.ok{background:var(--ds-ok-bg)!important;border-color:var(--ds-ok)!important}
+.ds-opt.opt.bad{background:var(--ds-bad-bg)!important;border-color:var(--ds-bad)!important}
+#ds-main input[type=radio],#ds-main input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:var(--ds-r-xs);border:1.5px solid var(--ds-edge);background:var(--ds-field);position:relative;margin:0}
+#ds-main input[type=radio]:checked,#ds-main input[type=checkbox]:checked{background:var(--ds-acc);border-color:var(--ds-acc)}
+
