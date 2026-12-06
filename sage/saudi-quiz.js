@@ -63,13 +63,37 @@ var QZ=[
  ['sa-g6','السادس الابتدائي · السعودية','Saudi G6']
 ];
 function qzCard(g,i){
-  return '<a class="hb-card" href="#/quiz/'+g[0]+'"><div class="hb-row"><span class="hb-badge">'+num(i+1)+'</span><span class="hb-name">'+h(tx(g[1],g[2]))+'</span></div></a>';
+  return '<div class="hb-card" data-qz="'+g[0]+'"><div class="hb-row"><span class="hb-badge">'+num(i+1)+'</span><span class="hb-name">'+h(tx(g[1],g[2]))+'</span><span class="hb-state" data-qz-state></span></div></div>';
 }
 DS.route('/quiz',function(){
-  DS.tab('practice');DS.title('الاختبارات','Quizzes');
+  DS.tab('practice');DS.title('الاختبارات','Quizzes');setTimeout(qzCheck,0);
   return CSS+'<div class="ds-stack hb-root" id="qz-root"><div class="hb-scrim" aria-hidden="true"></div>'+
    '<h1>'+h(tx('اختبر نفسك','Test yourself'))+'</h1>'+
    '<p class="hb-meta">'+h(tx(num(QZ.length)+' اختبار قصير جاهز: ابتدائي وإعدادي والمنهج السعودي. كل اختبار بأسئلة تفاعلية وتصحيح فوري.',QZ.length+' short tests ready: primary, preparatory and the Saudi curriculum. Each one with instant marking.'))+'</p>'+
    '<div class="hb-grid">'+QZ.map(qzCard).join('')+'</div></div>';
 });
+
+function qzCheck(){
+  var root=document.getElementById('qz-root');if(!root)return;
+  var cards=[].slice.call(root.querySelectorAll('[data-qz]'));
+  Promise.all(cards.map(function(c){
+    var g=c.getAttribute('data-qz');
+    return fetch('quiz-'+g+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      var n=d&&d.questions?d.questions.length:0;
+      var st=c.querySelector('[data-qz-state]');
+      if(n){
+        var a=document.createElement('a');a.className='hb-card';a.href='#/quiz/'+g;
+        var nm=c.querySelector('.hb-name');
+        a.innerHTML='<div class="hb-row"><span class="hb-badge">'+(c.querySelector('.hb-badge')||{}).textContent+'</span><span class="hb-name">'+(nm?nm.textContent:'')+'</span><span class="hb-state">'+DS.t(DS.num(n)+' سؤال',n+' questions')+'</span></div>';
+        c.parentNode.replaceChild(a,c);return true;
+      }
+      if(st)st.textContent=DS.t('قريبًا','Soon');
+      c.setAttribute('aria-disabled','true');c.style.opacity='.6';
+      return false;
+    }).catch(function(){return false});
+  })).then(function(flags){
+    var ready=flags.filter(Boolean).length,el=document.getElementById('qz-count');
+    if(el)el.textContent=DS.t(DS.num(ready)+' من '+DS.num(cards.length)+' اختبار جاهز الآن، والباقي قريبًا.',ready+' of '+cards.length+' tests are ready now, the rest soon.');
+  });
+}
 })();
