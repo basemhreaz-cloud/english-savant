@@ -33,9 +33,25 @@ function run(root){
       for(var e=p;e&&e!==root;e=e.parentNode){if(SKIP[e.nodeName.toUpperCase()]||(e.classList&&(e.classList.contains('ds-pill')||e.classList.contains('ds-toast'))))return NodeFilter.FILTER_REJECT}
       return AR.test(n.nodeValue)&&LA.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
     var list=[],n;while((n=w.nextNode()))list.push(n);
-    list.forEach(wrapNode);fixFields(root);
+    list.forEach(wrapNode);fixFields(root);fixDigits(root);
   }catch(e){}
   busy=false;
+}
+var AD='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669',DSEL='h1,h2,h3,.ds-sub,.ds-crumbs,.ds-rowlink,.lesson-position';
+function fixDigits(root){
+ try{if(!(window.DS&&DS.lang&&DS.lang()==='ar'))return;
+ var els=root.querySelectorAll(DSEL),i;
+ for(i=0;i<els.length;i++){var el=els[i];if(el.closest('.ds-q,.q-card'))continue;
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;
+  while((n=w.nextNode())){var t=n.nodeValue;if(!/[0-9]/.test(t))continue;
+   var nt=t.replace(/[0-9]+(?:[\u2013\-][0-9]+)?/g,function(m,off){
+    var before=t.slice(0,off),after=t.slice(off+m.length);
+    var pb=before.replace(/\s+$/,'').split(/\s+/).pop()||'',pa=after.replace(/^\s+/,'').split(/\s+/)[0]||'';
+    if(LA.test(pb)||LA.test(pa))return m;
+    if(!(AR.test(pb)||AR.test(pa)))return m;
+    return m.replace(/[0-9]/g,function(d){return AD.charAt(+d)})});
+   if(nt!==t)n.nodeValue=nt}}
+ }catch(e){}
 }
 var LRI='\u2066',RLI='\u2067',PDI='\u2069';
 function isoText(t){return t.replace(ARUN,function(m){return RLI+m+PDI}).replace(LRUN,function(m){return LRI+m.replace(/\s+$/,'')+PDI+m.slice(m.replace(/\s+$/,'').length)})}
