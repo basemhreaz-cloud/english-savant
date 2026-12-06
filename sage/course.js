@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 var esc=DS.esc,t=DS.t,E=window.EXPL,UI=DS.ui;
-var DATA=(new URLSearchParams(location.search).get('data'))||'data/';
+var DATA=(new URLSearchParams(location.search).get('data'))||'./';
 var ARW=/^[\s\u21A9\u21AA\u2196\u2197\u2190\u2192\u2199\u2198\u{1F4CD}]+|[\s\u21A9\u21AA\u2196\u2197\u2190\u2192\u2199\u2198\u{1F4CD}]+$/gu;
 var AR=/[\u0600-\u06FF]/;
 function lbl(s){var c=s.replace(ARW,'');return c===s?esc(s):esc(c)+'<span class="ds-sr">'+esc(s)+'</span>'}   /* arrows/pin become icons; exact original kept as hidden text */
