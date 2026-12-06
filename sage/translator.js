@@ -9,9 +9,9 @@ var DIRS=[["en-ar","English → العربية","English → Arabic"],["ar-en","
 var state={dir:'en-ar',idx:0,grade:'p4',last:0};
 function en(){return DS.lang()==='en'}
 function tx(ar,e){return en()&&e?e:ar}
-function opts(list,val){return list.map(function(o){return '<option value="'+h(o[0])+'"'+(o[0]===val?' selected':'')+'>'+h(tx(o[1],o[2]))+'</option>'}).join('')}
+function opts(list,val){return list.map(function(o){return '<option value="'+h(o[0])+'"'+(o[0]===val?' selected':'')+'>'+h(DS.num(tx(o[1],o[2])))+'</option>'}).join('')}
 var CSS='<style>'+
-'.tr-lead{color:var(--ds-ink2,#5b5568);margin:0 0 14px;line-height:1.7}'+
+'.tr-lead{color:var(--ds-ink2,#5b5568);margin:0 0 14px;line-height:1.7}'+'#tr-root{padding-top:14px}#tr-root h1{line-height:1.45;margin:0 0 10px}'+'#tr-root .tr-scrim{position:fixed;inset-block-start:0;inset-inline:0;height:calc(max(12px,env(safe-area-inset-top)) + 44px + 10px);background:var(--ds-bg,#FFF3E8);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent);z-index:70;pointer-events:none}'+
 '.tr-card{border:1px solid var(--ds-edge,#1A124526);border-radius:16px;padding:14px;background:var(--ds-glass,#fff);margin:0 0 14px}'+
 '.tr-card h2{font-size:17px;margin:0 0 10px}'+
 '.tr-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}'+
@@ -71,7 +71,7 @@ function ask(data,button,out){
 function ask2(data,button,out){
   return ask(data,button,out).then(function(r){button.disabled=false;button.removeAttribute('aria-busy');return r},function(e){button.disabled=false;button.removeAttribute('aria-busy');throw e});
 }
-DS.route('/translator',function(){
+DS.route('/translator',function(){DS.tab('practice');DS.title('المترجم','Translator');
   setTimeout(function(){
     var root=document.getElementById('tr-root');if(!root)return;
     root.querySelector('#tr-dir').innerHTML=opts(DIRS,state.dir);
@@ -101,7 +101,7 @@ DS.route('/translator',function(){
       },function(err){out.innerHTML='<p class="tr-err">'+h(err.message||tx('تعذّر الاتصال. جرّب لاحقًا.','Could not connect. Try again later.'))+'</p>'});
     };
   },0);
-  return CSS+'<div class="ds-stack tr-root" id="tr-root">'+
+  return CSS+'<div class="ds-stack tr-root" id="tr-root"><div class="tr-scrim" aria-hidden="true"></div>'+
     '<h1>'+h(tx('معنى تفهمه. وجملة تستخدمها.','A meaning you understand, a sentence you can use.'))+'</h1>'+
     '<p class="tr-lead">'+h(tx('ترجمة كلمات وجمل دراسية بين العربي والإنجليزي، مع ملاحظات قصيرة تساعدك تفهم المعنى. والعبارات الجاهزة متاحة تحت.','Translate study words and sentences between Arabic and English, with short notes that help you understand the meaning. Ready-made phrases are below.'))+'</p>'+
     '<section class="tr-card"><h2>'+h(tx('العبارات الجاهزة','Ready-made phrases'))+'</h2>'+
