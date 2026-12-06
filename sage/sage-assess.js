@@ -11,7 +11,7 @@ function ico(n){return '<span class="ds-tile">'+DS.icon(n)+'</span>'}
 /* ---------- hubs ---------- */
 function hub(key){
   var bl=D.pages[key];if(!bl)return U.empty('الصفحة دي مش موجودة.','This page does not exist.');
-  var h1=null,out='',i=0,panel=false,backs='',gp=false;
+  var h1=null,out='',i=0,panel=false,backs='',gp=false,lastH2=null;
   var crumb=null;
   bl.forEach(function(b){if(b.k==='h1'&&!h1){h1=b.t;crumb=b.crumb||null}});
   h1=h1||['التدريبات','Assessments'];
@@ -22,12 +22,12 @@ function hub(key){
     switch(b.k){
       case 'back':out+=U.back(b.h,b.t[0],b.t[1]).replace('<span>'+esc(DS.t(b.t[0],b.t[1]))+'</span>','<span>'+esc(L(b.t))+'</span>');break;
       case 'h1':out+='<div class="ds-hero"><h1>'+esc(L(b.t).replace(/ \u00b7 /g,'\u00a0\u00b7 '))+'</h1></div>';break;
-      case 'h2':out+='<h2 class="sa-h2">'+esc(L(b.t).replace(/ \u00b7 /g,'\u00a0\u00b7 '))+'</h2>';break;
+      case 'h2':lastH2=b.t;out+='<h2 class="sa-h2">'+esc(L(b.t).replace(/ \u00b7 /g,'\u00a0\u00b7 '))+'</h2>';break;
       case 'p':out+=(panel?'<p class="ds-sub">':'<p class="ds-sub">')+esc(L(b.t))+'</p>';break;
       case 'par':if(DS.lang()==='ar')out+='<p class="ds-sub">'+esc(b.t[0])+'</p>';break;case 'ul':if(!(b.ao&&DS.lang()!=='ar')){out+='<ul class="es-lesson-counts">';for(var li=0;li<b.li.length;li++){var e=b.li[li];out+='<li>'+esc(b.ao?e[0]:L(e))+'</li>';}out+='</ul>';}break;
       case 'pen':if(DS.lang()==='en')out+='<p class="ds-sub">'+esc(b.t[1])+'</p>';break;
       case 'plink':out+='<p class="ds-sub"><a href="'+esc(b.h)+'">'+esc(L(b.t))+'</a></p>';break;
-      case 'btn':out+='<a class="ds-btn'+(panel?' ds-btn--block':'')+'" href="'+esc(b.h)+'">'+esc(L(b.t))+'</a>';break;
+      case 'btn':out+='<a class="ds-btn'+(panel?' ds-btn--block':'')+'" href="'+esc(b.h)+'"'+(lastH2?' aria-label="'+esc(L(b.t)+' \u00b7 '+L(lastH2))+'"':'')+'>'+esc(L(b.t))+'</a>';break;
       case 'panel':if(!gp){gp=true;out+='<div class="ds-grid sa-grid">'}panel=true;out+='<section class="ds-card sa-panel">';break;
       case 'endpanel':panel=false;out+='</section>';break;
       case 'raw':out+='<p class="ds-sub">'+esc(L(b.t))+'</p>';break;
