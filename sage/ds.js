@@ -148,7 +148,7 @@ function sp(){var s=D.querySelector('.ds-search'),p=D.querySelector('.ds-pill');
  var r=p.getBoundingClientRect(),rtl=D.documentElement.dir==='rtl';var want=Math.round(rtl?r.left-14-44:r.right+14);s.style.right='auto';s.style.left=want+'px';var off=s.getBoundingClientRect().left-want;if(Math.abs(off)>0.5)s.style.left=(want-off)+'px'}
 function init(){var p=D.querySelector('.ds-pill');if(!p){setTimeout(init,200);return}
  try{new ResizeObserver(sp).observe(p)}catch(e){}window.addEventListener('resize',sp);D.addEventListener('ds:lang',sp);setTimeout(sp,400);setTimeout(sp,1200)}
-init()})();
+init()
 DS.scrollTo=function(el,smooth){if(!el)return;var y=el.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ds-top-px'))||(Math.max(12,0)+44+20));scrollTo({top:Math.max(0,y),behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})};
 DS.LN=function(n){return String(n)};
 DS.searchPH=function(){return DS.t('ابحث عن صف، وحدة، درس أو أداة…','Search for a grade, unit, lesson or tool…')};
@@ -164,3 +164,4 @@ function pillRefresh(){var pt=D.querySelector('.ds-pill .tt');if(!pt)return;var 
 D.addEventListener('ds:rendered',function(){setTimeout(pillRefresh,0);setTimeout(pillRefresh,250)});
 function ltrArrows(){if(DS.lang()!=='en')return;var m=D.getElementById('ds-main');if(!m)return;var w=D.createTreeWalker(m,NodeFilter.SHOW_TEXT,null);var n;while((n=w.nextNode())){var s=n.nodeValue;if(s&&/[\u2196\u21aa]/.test(s)){n.nodeValue=s.replace(/\u2196/g,'\u2197').replace(/\u21aa/g,'\u21a9')}}}
 D.addEventListener('ds:rendered',function(){setTimeout(ltrArrows,0);setTimeout(ltrArrows,300);setTimeout(ltrArrows,1200);var m=D.getElementById('ds-main');if(m&&window.MutationObserver&&!m.__ltro){m.__ltro=1;new MutationObserver(function(){if(DS.lang()==='en')ltrArrows()}).observe(m,{childList:true,subtree:true})}});
+})();
