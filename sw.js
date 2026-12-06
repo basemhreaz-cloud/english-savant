@@ -1,5 +1,4 @@
-/* ENGLISH SAVANT service worker - offline shell + runtime cache + optional inventory sync */
-const CACHE = 'english-savant-v105-pwa';
+/* ENGLISH SAVANT service worker - offline shell + runtime cache + optional inventory sync */const CACHE = 'english-savant-v106-pwa';
 const ROOT = '/english-savant/';
 const OFFLINE = ROOT + 'offline.html';
 const SHELL = [ROOT, ROOT + 'index.html', ROOT + 'offline.html', ROOT + 'manifest.webmanifest', ROOT + 'icons/icon-192.png', ROOT + 'icons/icon-512.png', ROOT + 'icons/apple-touch-icon.png', ROOT + 'assets/adults-logo.webp'];
@@ -78,7 +77,7 @@ async function networkFirst(event, request, fallbackToOffline) {
   const cache = await caches.open(CACHE);
   try {
     const preload = event.preloadResponse ? await event.preloadResponse : null;
-    const res = preload || await Promise.race([fetch(request), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))]);
+    const res = preload || await Promise.race([fetch(request), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 12000))]);
     if (res && res.ok) cache.put(request, res.clone());
     return res;
   } catch (e) {
@@ -124,7 +123,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(networkFirst(event, request, request.mode === 'navigate'));
     return;
   }
-  event.respondWith(cacheFirst(request).catch(() => caches.match(request).then((h) => h || Response.error())));
+  event.respondWith(staleWhileRevalidate(request).catch(() => caches.match(request).then((h) => h || Response.error())));
 });
 
 /* Messages: {type:'SKIP_WAITING'} and {type:'SYNC_INVENTORY'} (downloads the non-video app inventory assets for full offline use, reports progress) */
