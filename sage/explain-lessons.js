@@ -20,7 +20,7 @@ var CSS='<style>'+
 '.ls-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}'+
 '.ls-bar label{display:block;font-size:12px;color:var(--ds-ink2,#5b5568);margin-bottom:4px}'+
 '.ls-bar select{width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid var(--ds-edge,#1A124526);background:var(--ds-bg,#FFF3E8);font:inherit;color:inherit}'+
-'.ls-count{font-size:13px;color:var(--ds-ink2,#5b5568);margin:0 0 10px}'+
+'.ls-count{font-size:13px;color:var(--ds-ink2,#5b5568);margin:0 0 10px}'+'#ls-root{padding-top:14px}#ls-root h1{line-height:1.45;margin:0 0 10px}'+'#ls-root .ls-scrim{position:fixed;inset-block-start:0;inset-inline:0;height:calc(max(12px,env(safe-area-inset-top)) + 44px + 10px);background:var(--ds-bg,#FFF3E8);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent);z-index:70;pointer-events:none}'+
 '.ls-grid{display:grid;grid-template-columns:1fr;gap:14px}'+
 '.ls-card{border:1px solid var(--ds-edge,#1A124526);border-radius:16px;overflow:hidden;background:var(--ds-glass,#fff)}'+
 '.ls-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0000}'+
@@ -34,7 +34,7 @@ var CSS='<style>'+
 '.ls-close{position:absolute;top:14px;inset-inline-end:14px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#fff;font:inherit;font-weight:700;cursor:pointer}'+
 '@media(min-width:560px){.ls-grid{grid-template-columns:1fr 1fr}.ls-bar{grid-template-columns:1fr 1fr}}'+
 '</style>';
-function opts(list,val){return list.map(function(o){return '<option value="'+h(o[0])+'"'+(o[0]===val?' selected':'')+'>'+h(tx(o[1],o[2]))+'</option>'}).join('')}
+function opts(list,val){return list.map(function(o){return '<option value="'+h(o[0])+'"'+(o[0]===val?' selected':'')+'>'+h(DS.num(tx(o[1],o[2])))+'</option>'}).join('')}
 function filtered(){
   return (data||[]).filter(function(it){
     if(state.g!=='all'&&it.grade!==state.g)return false;
@@ -72,7 +72,7 @@ function open(id){
   box.addEventListener('click',function(e){if(e.target===box||e.target.className==='ls-close'){box.remove()}});
   document.body.appendChild(box);
 }
-DS.route('/explain/lessons',function(){
+DS.route('/explain/lessons',function(){DS.tab('videos');DS.title('فيديوهات الشرح','Explanation videos');
   setTimeout(function(){
     var root=document.getElementById('ls-root');if(!root)return;
     load().then(function(){
@@ -83,7 +83,7 @@ DS.route('/explain/lessons',function(){
       paint(root);
     });
   },0);
-  return CSS+'<div class="ds-stack" id="ls-root">'+
+  return CSS+'<div class="ds-stack" id="ls-root"><div class="ls-scrim" aria-hidden="true"></div>'+
     '<h1>'+h(tx('فيديوهات الشرح','Explanation videos'))+'</h1>'+
     '<p class="ls-meta">'+h(tx('الفيديوهات المتاحة في صفحة مستقلة. اختار الصف أو شاهد الشروحات العامة.','Every available video in one place. Pick a grade, or browse the general explanations.'))+'</p>'+
     '<div class="ls-bar"><div><label for="ls-g">'+h(tx('اعرض فيديوهات','Show videos'))+'</label><select id="ls-g"></select></div>'+
