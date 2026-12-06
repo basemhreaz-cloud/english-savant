@@ -43,8 +43,7 @@ DS.route('/map',function(){
 });
 DS.route('/kg/2/u/:unit',function(c){
  var u=c.params.unit;
- if(u==='kg2-t1-u1'){setTimeout(function(){DS.go('#/kg/2')},0);return ''}
- if(!/^kg2-t1-(u[2-4]|review)$/.test(u))return DS.ui.empty('الوحدة دي مش موجودة.','This unit does not exist.');
+ if(!/^kg2-t1-(u[2-4]|review)$/.test(u)){setTimeout(function(){DS.go('#/kg/2')},0);return '<div class="ds-stack"><p class="ds-sub">'+DS.t('بنفتح صفحة الوحدة…','Opening the unit…')+'</p></div>'}
  DS.tab('practice');
  return k2load(u);
 });
@@ -125,8 +124,8 @@ D.addEventListener('ds:rendered',function(){
  var en=DS.lang()==='en';
  var h='<section class="ds-stack k2-units"><h2>'+DS.t('\u062f\u0631\u0648\u0633 \u0627\u0644\u0648\u062d\u062f\u0629','Unit lessons')+'</h2>';
  U.forEach(function(u){
-  var b=en?u[2]:u[1],s=en?u[1]:u[2];
-  h+='<a class="ds-rowlink" href="#/kg/2/u/'+u[0]+'"><span class="tx"><b>'+b+'</b><small dir="'+(en?'rtl':'ltr')+'">'+s+'</small></span><span aria-hidden="true">\u203a</span></a>';
+  var b=en?u[2]:u[1],s=en?'':u[1];
+  h+='<a class="ds-rowlink" href="#/kg/2/u/'+u[0]+'"><span class="tx"><b>'+b+'</b>'+(s?'<small dir="rtl">'+s+'</small>':'')+'</span><span aria-hidden="true">\u203a</span></a>';
  });
  h+='</section>';
  main.insertAdjacentHTML('afterbegin',h);
