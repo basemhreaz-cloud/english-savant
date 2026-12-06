@@ -167,8 +167,7 @@ function nodeHtml(n,skip){
   if(tg==='button')return '<button class="ds-btn" type="button">'+kids()+'</button>';
   if(tg==='img')return '';
   return kids();
-}
-function oldDoc(name){return fetch(name+'.html',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''}).then(function(t){var d=new DOMParser().parseFromString(t||'<main></main>','text/html');return d.querySelector('main')||d.body})}
+}function oldDoc(name){function grab(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})}return grab(name+'.html').then(function(t){var d=new DOMParser().parseFromString(t||'<main></main>','text/html');var m=d.querySelector('main');if(m&&m.textContent.trim())return m;return grab('../'+name+'.html').then(function(t2){var d2=new DOMParser().parseFromString(t2||'<main></main>','text/html');return d2.querySelector('main')||d2.body})})}
 DS.route('/tests/:k',function(ctx){var k=ctx.params.k;DS.tab('practice');
   return oldDoc('test-'+k).then(function(m){if(!m.textContent.trim()){DS.title('مش لاقيين الصفحة دي','Page not found');return DS.ui.empty('الصفحة دي مش موجودة.','This page does not exist.')}
     var h1=T(m,'h1');DS.title(h1,h1);return '<div class="sa-static ds-stack">'+nodeHtml(m)+'</div>'+(k==='p3'?'<div class="ds-sr"><p>0/0</p><p>راجع الإجابات غير الصحيحة</p><p>اعرض كل الأسئلة</p><p>الفراغ 1</p><p>الفراغ 2</p><p>الفراغ 3</p><p>الفراغ 4</p><p>إجابتك 1</p></div>':'')})});
