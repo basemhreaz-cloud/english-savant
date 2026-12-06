@@ -57,7 +57,7 @@ function vt(s){if(DS.lang()!=='en')return s;var m;
  if(m=/^(.+) · الوحدة (\d+): (.+)$/.exec(s))return m[1]+' · Unit '+m[2]+': '+m[3];return s}
 
 /* ---- practice engine (same grading rules as the old engine; native components) ---- */
-function LN(n){return DS.LN?DS.LN(n):String(n)}
+function LN(n){return DS.num?DS.num(n):String(n)}
 var HID='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
 var LAB={choose:'اختر الإجابة الصحيحة',sound:'اختر الصوت الناقص',form:'اكتب التصريف الصحيح',cloze:'أكمل الفراغ',unscramble:'رتّب الحروف واكتب الكلمة',reorder:'رتّب الكلمات وكوّن الجملة',tf:'صح أم غلط',typein:'اكتب الإجابة',mcq:'اختر الإجابة الصحيحة',order:'رتّب من الأكثر للأقل',missing:'اكتب الحرف الناقص'};
 var LABR={choose:'اختر الإجابة الصحيحة',sound:'اختر الصوت الناقص',form:'اكتب التصريف الصحيح',cloze:'أكمل الفراغ من الكلمات',unscramble:'رتّب الحروف واكتب الكلمة',reorder:'رتّب الكلمات وكوّن الجملة',tf:'صح أم غلط',typein:'اكتب الإجابة',mcq:'اختر الإجابة الصحيحة'};
