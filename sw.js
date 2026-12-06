@@ -1,4 +1,4 @@
-/* ENGLISH SAVANT service worker - offline shell + runtime cache + optional inventory sync */const CACHE = 'english-savant-v106-pwa';
+/* ENGLISH SAVANT service worker - offline shell + runtime cache + optional inventory sync */const CACHE = 'english-savant-v107-pwa';
 const ROOT = '/english-savant/';
 const OFFLINE = ROOT + 'offline.html';
 const SHELL = [ROOT, ROOT + 'index.html', ROOT + 'offline.html', ROOT + 'manifest.webmanifest', ROOT + 'icons/icon-192.png', ROOT + 'icons/icon-512.png', ROOT + 'icons/apple-touch-icon.png', ROOT + 'assets/adults-logo.webp'];
@@ -119,7 +119,7 @@ self.addEventListener('fetch', (event) => {
   if (request.headers.has('range') || NO_CACHE_EXT.test(url.pathname)) return;
   if (url.pathname.includes('/app-content/')) return;
   /* Network-first (6 s) for pages and JSON so content stays fresh; cached copy or offline page when offline */
-  if (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json') || url.pathname.endsWith('/') ) {
+  if (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.endsWith('/') ) {
     event.respondWith(networkFirst(event, request, request.mode === 'navigate'));
     return;
   }
