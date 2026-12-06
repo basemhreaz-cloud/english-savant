@@ -31,3 +31,7 @@ html[data-theme] .ux-tabs > *{min-width:0;white-space:normal;word-break:normal;o
 html[data-theme] nav[aria-label]:has(> .ds-btn){display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
 html[data-theme] nav[aria-label] > .ds-btn{flex:1 1 30%;min-width:0;margin-inline-start:0}
 html[data-theme] .ds-card h1,html[data-theme] .ds-card h2,html[data-theme] .ds-card h3,html[data-theme] .ds-hero h1{overflow-wrap:anywhere;min-width:0}
+
+/* Device buttons: stacked label */
+html[data-theme] nav[aria-label]:has(> .ds-btn){display:flex;flex-wrap:nowrap;gap:12px;align-items:stretch}
+html[data-theme] nav[aria-label] > .ds-btn{flex:1 1 0;min-width:0;margin-inline-start:0;white-space:nowrap;word-break:normal;overflow-wrap:normal;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2px;padding:10px 6px;font-size:12.5px;line-height:1.2;text-align:center}
