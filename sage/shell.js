@@ -66,7 +66,7 @@ function k2html(d,u,root){
  acts.forEach(function(a){
   var h='<section class="ds-stack"><h2>'+k2esc(a.title_ar||'')+'</h2>'+(a.help?'<p class="ds-sub">'+k2esc(a.help)+'</p>':'')+'<div class="ds-grid ds-grid--2">';
   a.words.forEach(function(w){
-   h+='<button class="ds-card k2-tile" type="button" data-ar="'+k2esc(w.ar||'')+'" data-en="'+k2esc(w.en||'')+'"><span class="ds-tile ds-tile--lg"><img alt="" loading="lazy" src="'+k2esc(root+(w.img||''))+'"></span><b dir="ltr">'+k2esc(w.label_en||w.word||'')+'</b></button>';
+   h+='<button class="ds-card k2-tile" type="button" data-ar="'+k2esc(w.ar||'')+'" data-en="'+k2esc(w.en||'')+'"><span class="ds-tile ds-tile--lg"><img alt="" loading="lazy" src="'+k2esc(root+'assets/kg2/'+(w.img||''))+'"></span><b dir="ltr">'+k2esc(w.label_en||w.word||'')+'</b></button>';
   });
   out.push(h+'</div></section>');
  });
