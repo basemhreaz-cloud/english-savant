@@ -21,8 +21,8 @@ DS.route('/kg/2/u/:unit',function(c){
  var u=c.params.unit;
  if(u==='kg2-t1-u1'){setTimeout(function(){DS.go('#/kg/2')},0);return ''}
  if(!/^kg2-t1-(u[2-4]|review)$/.test(u))return DS.ui.empty('الوحدة دي مش موجودة.','This unit does not exist.');
- setTimeout(function(){location.replace('../kg2-unit.html?unit='+encodeURIComponent(u)+'&lang='+DS.lang())},0);
- return '<p>'+DS.t('جارٍ فتح الأنشطة…','Opening activities…')+'</p>';
+ DS.tab('practice');
+ return k2load(u);
 });
 D.addEventListener('ds:rendered',function(){
  if(location.hash!=='#/'&&location.hash!=='')return;
@@ -34,7 +34,7 @@ D.addEventListener('ds:rendered',function(){
 D.addEventListener('ds:rendered',function(){[].forEach.call(D.querySelectorAll('a[href="#/map"]'),function(a){a.target='_blank';a.rel='noopener noreferrer'})});
 /* The exercise engine uses .bad, while ux.css originally only displayed .no. */
 var feedbackStyle=D.createElement('style');feedbackStyle.textContent='.q-feed.bad{display:block;background:var(--ux-nobg);color:var(--ux-no)}';D.head.appendChild(feedbackStyle);
-DS.route('/practice',function(){setTimeout(function(){location.replace('../exam-generator.html')},0);return '<div class="ds-empty"><p>'+DS.t('جارٍ فتح التدريب…','Opening practice…')+'</p></div>'});
+DS.route('/practice',function(){setTimeout(function(){DS.go('#/grades')},0);return ''});
 DS.route('/me',function(){
  DS.tab('me');DS.title(DS.t('الإعدادات','Settings'),'Settings');
  var th=DS.themePref(),lg=DS.lang();
@@ -44,6 +44,49 @@ DS.route('/me',function(){
  +'<div class="ds-card"><b>'+DS.t('اللغة','Language')+'</b><div class="ds-grid ds-grid--2" style="margin-top:8px">'+b('lang','ar',lg,'العربية','العربية')+b('lang','en',lg,'English','English')+'</div></div>'
  +'<a class="ds-btn ds-btn--soft" href="#/download">'+DS.t('حمّل التطبيق','Download the app')+'</a>'
  +'<a class="ds-btn ds-btn--soft" href="../classic.html">'+DS.t('الموقع القديم','Classic site')+'</a></div>';
+});
+
+/* KG2 unit lesson in the shell: word tiles play the verified clips; the other activities stay on the original page. */
+var K2AUD=null;
+function k2esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function k2load(u){
+ var root='../';
+ return fetch(root+'kg2-unit-'+u+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('data');return r.json()}).then(function(d){
+  if(K2AUD)return d;
+  return fetch(root+'kg2-unit-audio.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(a){K2AUD=(a&&a.audio)||{};return d},function(){K2AUD={};return d});
+ }).then(function(d){return k2html(d,u,root)});
+}
+function k2html(d,u,root){
+ var un=d.unit||{},en=DS.lang()==='en';
+ var primary=en?(un.title_en||un.title_ar):(un.title_ar||un.title_en);
+ var sub=en?un.title_ar:un.title_en;
+ DS.title(un.title_ar||'KG2',un.title_en||un.title_ar||'KG2');
+ var out=['<div class="ds-hero"><p class="ds-tag" dir="auto">'+k2esc(un.eyebrow||'')+'</p><h1>'+k2esc(primary||'')+'</h1>'+(sub?'<p class="ds-sub" dir="'+(en?'rtl':'ltr')+'">'+k2esc(sub)+'</p>':'')+'</div>'];
+ var acts=(d.activities||[]).filter(function(a){return a.kind==='tap-words'&&a.words&&a.words.length});
+ acts.forEach(function(a){
+  var h='<section class="ds-stack"><h2>'+k2esc(a.title_ar||'')+'</h2>'+(a.help?'<p class="ds-sub">'+k2esc(a.help)+'</p>':'')+'<div class="ds-grid ds-grid--2">';
+  a.words.forEach(function(w){
+   h+='<button class="ds-card k2-tile" type="button" data-ar="'+k2esc(w.ar||'')+'" data-en="'+k2esc(w.en||'')+'"><span class="ds-tile ds-tile--lg"><img alt="" loading="lazy" src="'+k2esc(root+(w.img||''))+'"></span><b dir="ltr">'+k2esc(w.label_en||w.word||'')+'</b></button>';
+  });
+  out.push(h+'</div></section>');
+ });
+ var num=u.match(/^kg2-t1-u(\d)$/);
+ if(num)out.push('<a class="ds-rowlink" href="#/kg/2/practice/'+num[1]+'"><span class="tx"><b>'+DS.t('\u0623\u0644\u0639\u0627\u0628 \u0648\u062a\u062f\u0631\u064a\u0628\u0627\u062a \u0627\u0644\u0648\u062d\u062f\u0629','Unit games and practice')+'</b><small>'+DS.t('\u0627\u0644\u0648\u062d\u062f\u0629','Unit')+' '+DS.num(num[1])+'</small></span><span aria-hidden="true">\u203a</span></a>');
+ var rest=(d.activities||[]).filter(function(a){return !(a.kind==='tap-words'&&a.words&&a.words.length)});
+ if(rest.length){
+  out.push('<section class="ds-stack"><h2>'+DS.t('\u0628\u0642\u064a\u0629 \u0627\u0644\u0623\u0646\u0634\u0637\u0629','More activities')+'</h2><p class="ds-sub">'+DS.t('\u0627\u0644\u0623\u0646\u0634\u0637\u0629 \u0627\u0644\u062a\u0641\u0627\u0639\u0644\u064a\u0629 \u062f\u064a \u0644\u0633\u0647 \u0641\u064a \u0635\u0641\u062d\u0629 \u0627\u0644\u0648\u062d\u062f\u0629 \u0627\u0644\u0623\u0635\u0644\u064a\u0629.','These interactive activities are still on the unit original page.')+'</p>');
+  rest.forEach(function(a){out.push('<a class="ds-rowlink" href="'+k2esc(root+'kg2-unit.html?unit='+u)+'#'+k2esc(a.id)+'" target="_blank" rel="noopener noreferrer"><span class="tx"><b>'+k2esc(a.title_ar||'')+'</b></span><span aria-hidden="true">\u2197</span></a>')});
+  out.push('</section>');
+ }
+ return out.join('');
+}
+D.addEventListener('click',function(e){
+ var t=e.target.closest?e.target.closest('.k2-tile'):null;if(!t)return;
+ e.preventDefault();
+ var a=t.getAttribute('data-ar')||'',b=t.getAttribute('data-en')||'',lbl=(t.querySelector('b')||{}).textContent||'';
+ var M=K2AUD||{},sa=M[a]&&M[a].src?('../'+M[a].src):'',sb=M[b]&&M[b].src?('../'+M[b].src):'';
+ if(!sa&&!sb){DS.toast(DS.t('\u0627\u0644\u0635\u0648\u062a \u0645\u0634 \u0645\u062a\u0627\u062d \u0644\u0644\u0646\u0634\u0627\u0637 \u062f\u0647','Audio is not available for this activity'));return}
+ DS.say(sa).then(function(){return DS.say(sb)}).then(function(){if(lbl)DS.toast(lbl)}).catch(function(){DS.toast(DS.t('\u0627\u0644\u0635\u0648\u062a \u0645\u0634 \u0645\u062a\u0627\u062d','Audio is not available'))});
 });
 D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-es-set]');if(!t)return;var p=t.getAttribute('data-es-set').split(':');if(p[0]==='theme')DS.setTheme(p[1]);else DS.setLang(p[1]);if(location.hash==='#/me'){D.dispatchEvent(new Event('hashchange'));window.dispatchEvent(new HashChangeEvent('hashchange'))}});
 })();
