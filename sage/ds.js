@@ -154,6 +154,8 @@ DS.LN=function(n){return String(n)};
 DS.searchPH=function(){return DS.t('ابحث عن صف، وحدة، درس أو أداة…','Search for a grade, unit, lesson or tool…')};
 DS.links=DS.links||{};DS.links.waGroup='https://chat.whatsapp.com/D1CvIcqPdeSCn4QCreC4QY?s=cl&p=a&iam=2';
 
+function crumbsTrim(){var nav=document.querySelector('.ds-crumbs');var h1=document.querySelector('#ds-main h1');if(!nav||!h1)return;var items=[].slice.call(nav.children).filter(function(x){return x.nodeType===1});if(items.length<2)return;var last=items[items.length-1];var a=(last.textContent||'').replace(/\s+/g,' ').trim();var b=(h1.textContent||'').replace(/\s+/g,' ').trim();if(a&&a===b)last.style.display='none'}
+D.addEventListener('ds:rendered',function(){setTimeout(crumbsTrim,0);setTimeout(crumbsTrim,400);setTimeout(crumbsTrim,1500)});
 function pillRefresh(){var pt=D.querySelector('.ds-pill .tt');if(!pt)return;var t=pillText();if(t!=null&&t!==pt.textContent)pt.textContent=t}
 D.addEventListener('ds:rendered',function(){setTimeout(pillRefresh,0);setTimeout(pillRefresh,250)});
 function ltrArrows(){if(DS.lang()!=='en')return;var m=D.getElementById('ds-main');if(!m)return;var w=D.createTreeWalker(m,NodeFilter.SHOW_TEXT,null);var n;while((n=w.nextNode())){var s=n.nodeValue;if(s&&/[\u2196\u21aa]/.test(s)){n.nodeValue=s.replace(/\u2196/g,'\u2197').replace(/\u21aa/g,'\u21a9')}}}
