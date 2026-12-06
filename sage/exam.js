@@ -79,7 +79,7 @@ function mount(root,P){
     if(q.type==='dialogue'){var map={};q.dialogue.forEach(function(turn){var line=E('div','dialogue-turn ds-row');line.appendChild(E('strong',null,turn.speaker+': '));
         turn.text.split(/\{(\d+)\}/g).forEach(function(part,n){if(n%2){var inp=E('input','q-input',null,{type:'text',autocomplete:'off','aria-label':'Blank '+part});inp.dataset.blank=part;line.appendChild(inp);map[+part]=inp}else if(part)line.appendChild(D.createTextNode(part))});controls.appendChild(line)});
       inputs=q.blanks.map(function(b){return map[b.n]})}
-    else if(q.type==='reorder'||q.type==='unscramble'){var source=q.type==='reorder'?(q.words||[]).filter(function(w){return !/^[.,!?;:\u060C]+$/.test(String(w).trim())}):q.letters,bank=E('div','token-bank q-words');src=source;tokenResult=E('p','token-result built',''),tokenResult.setAttribute('aria-live','polite');
+    else if(q.type==='reorder'||q.type==='unscramble'){var source=q.type==='reorder'?(q.words||[]).filter(function(w){return !/^[.,!?;:\u060C]+$/.test(String(w).trim())}):q.letters,bank=E('div','token-bank q-words');tokenResult=E('p','token-result built',''),tokenResult.setAttribute('aria-live','polite');
       var update=function(){tokenResult.textContent=join(tokens.map(function(i){return source[i]}),q.type==='unscramble');tokenButtons.forEach(function(b,i){var used=tokens.indexOf(i)>-1;b.disabled=used;b.style.display=used?'none':''})};
       source.forEach(function(w,i){var b=E('button','ds-word wchip opt token',w,{type:'button'});b.dataset.token=i;b.addEventListener('click',function(){tokens.push(i);update()});tokenButtons.push(b);bank.appendChild(b)});
       var undo=E('button','ds-btn ds-btn--soft token-undo',DS.t('ارجع خطوة','Undo a step'),{type:'button'});undo.addEventListener('click',function(){tokens.pop();update()});controls.appendChild(tokenResult);controls.appendChild(bank);controls.appendChild(undo)}
@@ -98,7 +98,7 @@ function mount(root,P){
       var stt=h.querySelector('.q-state');stt.textContent='';stt.appendChild(ico(r.ok?'check':'close'));card.classList.add(r.ok?'is-ok':'is-no');
       next.disabled=group.some(function(it){return !answers.has(it.id)})}
     check.addEventListener('click',function(){
-      var isToken=q.type==='reorder'||q.type==='unscramble',src=q.type==='reorder'?q.words:q.letters;
+      var isToken=q.type==='reorder'||q.type==='unscramble',src=q.type==='reorder'?(q.words||[]).filter(function(w){return !/^[.,!?;:\u060C]+$/.test(String(w).trim())}):q.letters;
       if(inputs.some(function(i){return !i.value.trim()})||(isToken?tokens.length!==src.length:(!inputs.length&&selected===undefined))){feed.className='ds-feedback q-feed no';feed.textContent=DS.t('جاوب على كل الفراغات أو رتّب كل الكلمات والحروف الأول.','Answer every blank or arrange all the words and letters first.');return}
       var ok,fields;
       if(q.type==='dialogue'){fields=q.blanks.map(function(b,i){return b.accept.some(function(a){return norm(a)===norm(inputs[i].value)})});ok=fields.every(Boolean)}
