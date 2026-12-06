@@ -41,7 +41,7 @@ function chrome(){
  var h=tabsHtml();dock.innerHTML=h;rail.innerHTML=h;dock.setAttribute('aria-label',DS.t('التنقل الرئيسي','Main navigation'));rail.setAttribute('aria-label',DS.t('التنقل الرئيسي','Main navigation'));
  pillText(true);
 }
-DS.pillFor=function(h){h=h||'';if(/^#\/(assess|lesson-assess)\/[^\/]/.test(h))return ['تدريب','Practice'];if(/^#\/(tests|quiz)\/[^\/]/.test(h))return ['اختبار','Quiz'];return null};
+DS.pillFor=function(h){h=h||'';if(/^#\/(assess|lesson-assess)\/[^\/]/.test(h))return ['تدريب','Practice'];if(/^#\/(tests|quiz)\/[^\/]/.test(h))return ['اختبار','Quiz'];if(/^#\/(grades|g\/[^\/])/.test(h))return ['الصفوف','Grades'];if(/^#\/course\/[^\/]/.test(h))return ['شرح','Lessons'];if(/^#\/sa(\/|$)/.test(h)&&!/\/(videos|practice|test|review)/.test(h)||/^#\/saudi/.test(h))return ['مناهج السعودية','Saudi'];return null};
 function pillText(first,force){var pf=DS.pillFor&&DS.pillFor(location.hash);var txt=pf?(DS.lang()==='en'?pf[1]:pf[0]):(ttl?DS.t(ttl[0],ttl[1]):'');if(!txt){for(var i=0;i<TABS.length;i++)if(TABS[i][0]===cur)txt=DS.t(TABS[i][2],TABS[i][3])}
  txt=pillCut(txt); var inn=pill.querySelector('.in');if(txt===lastT&&pill.style.width){if(force){pill.style.width='max-content';pill.style.width=Math.ceil(inn.getBoundingClientRect().width)+2+'px'}return}lastT=txt;pill.classList.add('sw');setTimeout(function(){tt.textContent=txt;pill.style.width='max-content';pill.style.width=Math.ceil(inn.getBoundingClientRect().width)+2+'px';pill.classList.remove('sw')},first&&!pill.style.width?0:110)}
 DS.tab=function(name){cur=name;if(dock){var h=tabsHtml();dock.innerHTML=h;rail.innerHTML=h}};
