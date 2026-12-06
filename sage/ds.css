@@ -274,3 +274,6 @@ bdi,code,kbd,samp,abbr{unicode-bidi:isolate}
 
 /* social links keep left-to-right: brand marks, not text */
 .ds-chips:has(a[href*="facebook.com"],a[href*="instagram.com"],a[href*="tiktok.com"],a[href*="youtube.com"]){direction:ltr}
+
+/* visually-hidden text stays inside the viewport in RTL (no 1px sideways scroll) */
+.ds-sr{left:0!important;right:auto!important;margin:0!important}
