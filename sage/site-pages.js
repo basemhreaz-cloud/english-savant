@@ -102,9 +102,12 @@ function node(doc,n){DOCS._cur=doc;
   return '<'+tag+attrs(n)+(leaf&&/^(p|li|h[1-6]|summary|small|blockquote)$/.test(tag)?arDir(inner):'')+dirA+(a.href?h:'')+'>'+inner+'</'+tag+'>';
 }
 function h1Of(ns){for(var i=0;i<ns.length;i++){var n=ns[i];if(typeof n==='string')continue;if(n[0]==='h1')return n2(textOf(n));var r=h1Of(n[3]);if(r)return r}return ''}
+var PILL_LABEL={about:['من نحن','About'],articles:['مقال','Articles'],tools:['الأدوات','Tools'],resources:['الامتحانات','Exams'],download:['حمّل التطبيق','Get the app'],privacy:['الخصوصية','Privacy'],credits:['حقوق الصور','Image credits'],learn:['ابدأ التعلّم','Start learning'],courses:['الكورسات','Courses'],booklets:['المراجعات','Revision books'],results:['النتائج','Results'],adults:['اتكلم إنجليزي','Speak English'],'a-common-english-mistakes':['مقال','Article'],'a-english-for-career':['مقال','Article'],'a-english-for-study':['مقال','Article'],'a-english-in-fields':['مقال','Article'],'a-self-study-english':['مقال','Article']};
+var PILL_MAX=14;
+function pillLabel(slug){var p=PILL_LABEL[slug]||[],d=DOCS[slug]||{},ar=p[0]||d.title||'',en=p[1]||enTitle(slug,d);if(ar.length>PILL_MAX)ar=ar.slice(0,PILL_MAX);return [ar,en]}
 function enTitle(slug,doc){if(CR[slug])return CR[slug][1];var h=h1Of(doc.tree);return h?(doc.tr[h]||tx(doc,h)):tx(doc,doc.title)}
 function pageHtml(slug,crumbExtra){
-  var doc=DOCS[slug];DS.title(doc.title,enTitle(slug,doc));
+  var doc=DOCS[slug];var _pl=pillLabel(slug);DS.title(_pl[0],_pl[1]);
   var body=doc.tree[0]?doc.tree.map(function(x){return slug==='adults'?adNode(doc,x):node(doc,x)}).join(''):'';
   // doc.tree[0] is <main>: node() renders it as ds-stack
   return crumbs(slug,doc)+body;
