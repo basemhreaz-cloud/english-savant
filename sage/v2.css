@@ -11,3 +11,10 @@ html[data-theme=dark] .ds-card,html[data-theme=dark] .ds-row,html[data-theme=dar
 html[data-theme] .ds-pill img{display:none}
 html[data-theme] .ds-pill .in{padding:0 18px;gap:0}
 html[data-theme] .ds-pill .tt{max-width:min(64vw,100%)}
+/* Button rows: one consistent gap, never touching, at any width. */
+html[data-theme] .ds-stack{gap:12px}
+html[data-theme] .ds-grid{gap:12px}
+html[data-theme] .ds-btn+.ds-btn{margin-inline-start:12px}
+html[data-theme] .ds-stack>.ds-btn,html[data-theme] .ds-stack>a.ds-btn{margin-top:0}
+html[data-theme] .ds-row>.ds-btn+.ds-btn,html[data-theme] .ds-hero .ds-btn+.ds-btn{margin-inline-start:12px}
+@media (max-width:420px){html[data-theme] .ds-btn{min-width:0}}
