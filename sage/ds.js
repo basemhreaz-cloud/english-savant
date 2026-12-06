@@ -47,7 +47,12 @@ function pillText(first,force){var pf=DS.pillFor&&DS.pillFor(location.hash);var 
 DS.tab=function(name){cur=name;if(dock){var h=tabsHtml();dock.innerHTML=h;rail.innerHTML=h}};
 function pillCut(s){s=String(s==null?'':s).replace(/\s+/g,' ').trim();if(s.length<=14)return s;var c=s.slice(0,13),sp=c.lastIndexOf(' ');if(sp>=5)c=c.slice(0,sp);c=c.replace(/[\s·,،.\-]+$/,'');return c+'…'}
 DS.title=function(ar,en){ttl=[ar,en==null?ar:en];if(pill)pillText();D.title=DS.t(ar,en)+' | ENGLISH SAVANT'};
-DS.toast=function(msg){var e=D.createElement('div');e.className='ds-toast';e.setAttribute('role','status');e.textContent=msg;D.body.appendChild(e);setTimeout(function(){e.remove()},2600)};
+DS.toast=function(msg){var e=D.createElement('div');e.className='ds-toast';e.setAttribute('role','status');e.textContent=msg;D.body.appendChild(e);setTimeout(function(){e.remove()},2600)}
+var SAY=null;
+DS.say=function(src){return new Promise(function(res,rej){
+ if(!src){rej(new Error('no-src'));return}
+ try{if(!SAY)SAY=new Audio();SAY.onended=function(){res(1)};SAY.onerror=function(){rej(new Error('audio'))};SAY.src=src;var p=SAY.play();if(p&&p.catch)p.catch(rej)}catch(e){rej(e)}
+})};;
 /* ---------- UI builders (all return html strings) ---------- */
 var UI=DS.ui={};
 UI.crumbs=function(items){var n=items.length,L=function(c){return esc(DS.t(c[1],c[2]))},B=function(c){return '<bdi>'+L(c)+'</bdi>'};
