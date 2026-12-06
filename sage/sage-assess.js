@@ -160,8 +160,7 @@ function mountQuiz(root,key,info,base,hubLink){
   return fetch(base+info.bank,{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('bank');return r.json()}).then(function(data){
     if(!Array.isArray(data)||!data.length)throw Error('empty');items=data;menu()}).catch(function(e){root.innerHTML='<div class="ds-empty"><p>'+esc(s('err'))+'</p><a class="ds-btn ds-btn--soft" href="#/">'+esc(tx('الرئيسية','Home'))+'</a></div>'});
 }
-DS.route('/lesson-assess/:g/:u',function(c){
-  var key=c.params.g+'/'+c.params.u,info=D.units[key];
+DS.route('/lesson-assess/:g/:u',function(c){  var key=c.params.g+'/'+c.params.u;if(!D.units[key]){var alt=c.params.g+'/'+String(c.params.u).replace(/^u/,'');if(D.units[alt])key=alt}var info=D.units[key];
   if(!info){DS.title('مش لاقيين الصفحة دي','Page not found');return U.empty('الوحدة دي مش موجودة.','This unit does not exist.')}
   DS.tab('practice');DS.title(info.h1[0],info.h1[1]);
   var h='<div id="sa-top">'+crumbs(info.h1)+'<div class="ds-hero"><h1>'+esc(L(info.h1))+'</h1></div><div id="sa-root" class="sa-root">'+U.skeleton(3)+'</div></div>';
