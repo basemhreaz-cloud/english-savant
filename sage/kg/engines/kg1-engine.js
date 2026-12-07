@@ -756,8 +756,12 @@
       letterAudio = inc;
       try {
         if (typeof KG1_LN_AUDIO !== "undefined" && KG1_LN_AUDIO && KG1_LN_AUDIO.assets) {
-          Object.assign(letterAudio.assets, KG1_LN_AUDIO.assets);
-          Object.assign(letterAudio.pairs, KG1_LN_AUDIO.pairs);
+          Object.keys(KG1_LN_AUDIO.assets).forEach(function (id) {
+            if (!letterAudio.assets[id]) letterAudio.assets[id] = KG1_LN_AUDIO.assets[id];
+          });
+          Object.keys(KG1_LN_AUDIO.pairs).forEach(function (id) {
+            if (!letterAudio.pairs[id]) letterAudio.pairs[id] = KG1_LN_AUDIO.pairs[id];
+          });
         }
       } catch (e) {
       }
@@ -899,7 +903,14 @@
         const nb = el("button", "letter-template-button", (isEnUi ? "Hear the letter name: " : "اسمع اسم الحرف: ") + ls[index].letter_name);
         nb.type = "button";
         nb.setAttribute("aria-label", "اسمع اسم الحرف " + ls[index].letter_name);
-        nb.onclick = () => bus.playSequence(lnUrls);
+        nb.onclick = () => bus.playSequence(lnUrls).catch(() => {
+          const fb = lnIds.map((id) => {
+            const a = typeof KG1_LN_AUDIO !== "undefined" && KG1_LN_AUDIO && KG1_LN_AUDIO.assets ? KG1_LN_AUDIO.assets[id] : null;
+            return a && a.inline_src ? a.inline_src : null;
+          }).filter(Boolean);
+          if (fb.length) return bus.playSequence(fb);
+          throw new Error("no audio");
+        });
         nameRow.append(nb);
       } else {
         nameRow.append(el("p", "trace-caption", isEnUi ? "The letter name audio is being prepared." : "اسم الحرف صوته قيد التجهيز."));
