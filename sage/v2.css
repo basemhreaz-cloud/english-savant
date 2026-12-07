@@ -39,17 +39,18 @@ html[data-theme] nav[aria-label] > .ds-btn{flex:1 1 0;min-width:0;margin-inline-
 /* Hero padding: heading, text and card edge line up */
 html[data-theme] .ds-hero{padding-inline:16px}
 
+
 /* identity lockup in the site header */
 .ds-brandbar{position:fixed;top:0;left:0;right:0;z-index:95;height:60px;display:flex;align-items:center;justify-content:center;background:var(--ds-bg);border-bottom:1px solid var(--ds-edge)}
 .ds-brandbar img.lk{display:none;height:44px;width:auto}
-[dir=rtl] .ds-brandbar img.rtl{display:block}
-[dir=ltr] .ds-brandbar img.ltr{display:block}
+[dir=rtl] .ds-brandbar img.rtl:not(.white){display:block}
+[dir=ltr] .ds-brandbar img.ltr:not(.white){display:block}
 html[data-theme=dark] .ds-brandbar img.cream{display:none}
 html[data-theme=dark][dir=rtl] .ds-brandbar img.rtl.white{display:block}
 html[data-theme=dark][dir=ltr] .ds-brandbar img.ltr.white{display:block}
 .ds-footmark img.lk{display:none;height:40px;width:auto}
-[dir=rtl] .ds-footmark img.rtl{display:inline-block}
-[dir=ltr] .ds-footmark img.ltr{display:inline-block}
+[dir=rtl] .ds-footmark img.rtl:not(.white){display:inline-block}
+[dir=ltr] .ds-footmark img.ltr:not(.white){display:inline-block}
 html[data-theme=dark] .ds-footmark img.cream{display:none}
 html[data-theme=dark][dir=rtl] .ds-footmark img.rtl.white{display:inline-block}
 html[data-theme=dark][dir=ltr] .ds-footmark img.ltr.white{display:inline-block}
