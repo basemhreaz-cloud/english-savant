@@ -1,0 +1,44 @@
+name: Publish lesson videos as release assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="lesson-videos"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Lesson videos" --notes "Lesson video assets served to the site. Uploaded from the repository checkout by workflow." --latest=false
+          fi
+      - name: Upload videos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="lesson-videos"
+          ls videos/*.mp4 > /tmp/list.txt
+          wc -l < /tmp/list.txt
+          split -l 20 /tmp/list.txt /tmp/batch_
+          for b in /tmp/batch_*; do
+            echo "uploading batch $b"
+            xargs -a "$b" gh release upload "$TAG" --clobber
+          done
+          ls videos/*.jpg > /tmp/posters.txt 2>/dev/null || true
+          if [ -s /tmp/posters.txt ]; then
+            split -l 30 /tmp/posters.txt /tmp/pbatch_
+            for b in /tmp/pbatch_*; do
+              xargs -a "$b" gh release upload "$TAG" --clobber
+            done
+          fi
+      - name: Report asset count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view lesson-videos --json assets --jq '.assets | length'
