@@ -25,7 +25,7 @@ var CSS='<style>'+
 '.tr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}'+
 '.tr-btn{min-height:44px;border:0;border-radius:12px;background:var(--ds-brand,#4b1f8f);color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:0 14px}'+
 '.tr-btn-2{background:transparent;color:var(--ds-brand,#4b1f8f);border:1px solid var(--ds-brand,#4b1f8f)}'+
-'.tr-wide{width:100%;margin-top:10px}'+
+'.tr-wide{width:100%;margin-top:10px}'+'.tr-btn:disabled{opacity:.55;cursor:default}'+
 '.tr-fine{font-size:12px;color:var(--ds-ink2,#5b5568);margin:6px 0 0;line-height:1.6}'+
 '.tr-card textarea{width:100%;box-sizing:border-box;min-height:120px;padding:10px;border-radius:12px;border:1px solid var(--ds-edge,#1A124526);background:var(--ds-bg,#FFF3E8);font:inherit;color:inherit;resize:vertical}'+
 '.tr-aiout{margin-top:12px}'+
@@ -57,13 +57,25 @@ function paintPhrase(root){
   root.querySelector('#tr-out').innerHTML='<p class="tr-ex" dir="'+(rev?'rtl':'ltr')+'">'+h(p[rev?1:0])+'</p><p class="tr-word" dir="'+(rev?'ltr':'rtl')+'">'+h(p[rev?0:1])+'</p><p class="tr-note2">'+h(p[2])+'</p>';
 }
 function personal(t){return /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(t)||/(?:\+?\d[\s().-]*){7,}/.test(t)||/https?:|www\.|@[\w.]{2,}/i.test(t)||/\b(my (?:full )?name is|i am called|my (?:phone|number|address|email)|i live (?:at|in)|call me|contact me|date of birth|password|passport|national id)\b/i.test(t)||/(اسمي|رقم الموبايل|رقم التليفون|رقمي|عنواني|ساكن في|كلمة السر|الرقم القومي)/.test(t)}
+var CD=12000;
+function waitLabel(sec){return tx('استنى '+DS.num(sec)+' ث','Wait '+sec+'s')}
+function cool(btn,ms,out){
+  if(!btn)return;
+  var base=btn.getAttribute('data-label')||btn.textContent;btn.setAttribute('data-label',base);
+  btn.disabled=true;btn.setAttribute('aria-disabled','true');
+  var end=Date.now()+ms;
+  function done(){btn.disabled=false;btn.removeAttribute('aria-disabled');btn.textContent=base;if(out){var w=out.querySelector('.tr-wait');if(w&&w.parentNode)w.parentNode.removeChild(w)}}
+  function tick(){var left=end-Date.now();if(left<=0){done();return}btn.textContent=waitLabel(Math.ceil(left/1000));setTimeout(tick,250)}
+  if(ms<=0){done();return}
+  btn.textContent=waitLabel(Math.ceil(ms/1000));setTimeout(tick,250)
+}
 function ask(data,button,out){
-  if(Date.now()-state.last<12000)return Promise.reject(new Error(tx('استنى لحظات قبل الطلب التالي، علشان الخدمة المجانية تكفي الجميع.','Wait a few seconds before the next request, so the free service keeps working for everyone.')));
+  if(Date.now()-state.last<CD){var w=CD-(Date.now()-state.last),e=new Error(tx('الخدمة مشغولة دلوقتي. جرّب تاني بعد '+DS.num(Math.ceil(w/1000))+' ثانية.','The service is busy. Try again in '+Math.ceil(w/1000)+'s.'));e.wait=w;return Promise.reject(e)}
   if(data.text&&personal(data.text))return Promise.reject(new Error(tx('احذف أي اسم أو رقم أو بيانات شخصية واكتب نصًا دراسيًا فقط.','Remove any name, number or personal detail and write study text only.')));
   state.last=Date.now();button.disabled=true;button.setAttribute('aria-busy','true');
   out.innerHTML='<p class="tr-note2">'+h(tx('بيجهّز لك الإجابة... قد يستغرق ده نصف دقيقة.','Preparing your answer... this can take about half a minute.'))+'</p>';
   var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},70000);
-  return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal}).then(function(res){return res.json().then(function(r){if(!res.ok)throw new Error(r.message||tx('الخدمة غير متاحة الآن. جرّب لاحقًا أو استخدم العبارات الجاهزة تحت.','The service is not available now. Try later, or use the ready-made phrases below.'));return r})}).catch(function(e){
+  return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal}).then(function(res){return res.json().then(function(r){if(!res.ok){if(res.status===429){var ra=parseInt(res.headers.get('Retry-After'),10),w2=(isFinite(ra)&&ra>0)?Math.min(60000,Math.max(5000,ra*1000)):CD,e2=new Error(tx('الخدمة مشغولة دلوقتي. جرّب تاني بعد '+DS.num(Math.ceil(w2/1000))+' ثانية.','The service is busy. Try again in '+Math.ceil(w2/1000)+'s.'));e2.wait=w2;throw e2}throw new Error(r.message||tx('الخدمة غير متاحة الآن. جرّب لاحقًا أو استخدم العبارات الجاهزة تحت.','The service is not available now. Try later, or use the ready-made phrases below.'))}return r})}).catch(function(e){
     if(e&&e.name==='AbortError')throw new Error(tx('الطلب أخد وقت أطول من المتوقع. جرّب لاحقًا أو استخدم العبارات الجاهزة.','The request took longer than expected. Try later, or use the ready-made phrases.'));
     throw e;
   });
@@ -91,7 +103,7 @@ DS.route('/translator',function(){DS.tab('practice');DS.title('المترجم','
       var form=e.target,out=root.querySelector('#tr-aiout'),btn=form.querySelector('button[type=submit]');
       var data={mode:'translate',grade:root.querySelector('#tr-grade').value,text:String(root.querySelector('#tr-text').value||'').trim(),direction:root.querySelector('#tr-aidir').value};
       if(!data.text){out.innerHTML='<p class="tr-err">'+h(tx('اكتب كلمة أو جملة دراسية أولًا.','Write a study word or sentence first.'))+'</p>';return}
-      ask2(data,btn,out).then(function(r){
+      ask2(data,btn,out).then(function(r){cool(btn,Math.max(0,CD-(Date.now()-state.last)),out);
         var text=DS.arFix(String(r.text||'')).replace(/^#{1,6}\s+/gm,'').replace(/\*\*/g,'').replace(/^\|[- :|]+\|$/gm,'').replace(/\|/g,' · ');
         out.innerHTML='<span class="tr-badge">'+h(tx('إجابة مولّدة بالذكاء الاصطناعي · راجعها مع المدرّس','AI-generated answer · check it with your teacher'))+'</span><div class="tr-prose">'+h(text)+'</div><div class="tr-actions"><button type="button" class="tr-btn" id="tr-aispeak">'+h(tx('اسمع','Listen'))+'</button><button type="button" class="tr-btn tr-btn-2" id="tr-aicopy">'+h(tx('انسخ الإجابة','Copy the answer'))+'</button></div>';
         var sp=out.querySelector('#tr-aispeak'),cp=out.querySelector('#tr-aicopy');
@@ -99,7 +111,7 @@ DS.route('/translator',function(){DS.tab('practice');DS.title('المترجم','
         cp.onclick=function(){var b=this;var done=function(){b.textContent=tx('تم النسخ ✓','Copied ✓')};
           if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){b.textContent=tx('النسخ غير متاح','Copy unavailable')})}
           else{b.textContent=tx('النسخ غير متاح','Copy unavailable')}};
-      },function(err){out.innerHTML='<p class="tr-err">'+h(err.message||tx('تعذّر الاتصال. جرّب لاحقًا.','Could not connect. Try again later.'))+'</p>'});
+      },function(err){if(err&&err.wait){cool(btn,err.wait,out);out.innerHTML='<p class="tr-err tr-wait">'+h(err.message)+'</p>';return}out.innerHTML='<p class="tr-err">'+h(err.message||tx('تعذّر الاتصال. جرّب لاحقًا.','Could not connect. Try again later.'))+'</p>'});
     };
   },0);
   return CSS+'<div class="ds-stack tr-root" id="tr-root"><div class="tr-scrim" aria-hidden="true"></div>'+
