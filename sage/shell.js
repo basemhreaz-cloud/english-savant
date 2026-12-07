@@ -57,7 +57,20 @@ D.addEventListener('ds:rendered',function(){
 D.addEventListener('ds:rendered',function(){[].forEach.call(D.querySelectorAll('a[href="#/map"]'),function(a){a.target='_blank';a.rel='noopener noreferrer'})});
 /* The exercise engine uses .bad, while ux.css originally only displayed .no. */
 var feedbackStyle=D.createElement('style');feedbackStyle.textContent='.q-feed.bad{display:block;background:var(--ux-nobg);color:var(--ux-no)}';D.head.appendChild(feedbackStyle);
-DS.route('/practice',function(){setTimeout(function(){DS.go('#/grades')},0);return ''});
+DS.route('/practice',function(){
+ DS.tab('practice');DS.title('التدريب','Practice');
+ var T=DS.t,esc=DS.esc;
+ var GR=[['kg1','KG1','أولى حضانة','Kindergarten 1',null,null],['kg2','KG2','تانية حضانة','Kindergarten 2',null,null],['p1','P1','الصف الأول الابتدائي','Primary 1','p1','p1'],['p2','P2','الصف التاني الابتدائي','Primary 2','p2','p2'],['p3','P3','الصف التالت الابتدائي','Primary 3','p3','p3'],['p4','P4','الصف الرابع الابتدائي','Primary 4','p4','p4'],['p5','P5','الصف الخامس الابتدائي','Primary 5','p5','p5'],['p6','P6','الصف السادس الابتدائي','Primary 6','p6','p6'],['m1','M1','الصف الأول الإعدادي','Preparatory 1','prep1','prep1'],['m2','M2','الصف التاني الإعدادي','Preparatory 2','prep2','prep2'],['m3','M3','الصف التالت الإعدادي','Preparatory 3','prep3','prep3']];
+ function chip(href,label,grade){return '<a class="ds-chip" href="'+href+'" aria-label="'+esc(label+' · '+grade)+'">'+esc(label)+'</a>'}
+ var cards=GR.map(function(r){
+  var name=T(r[2],r[3]);
+  var links=chip('#/assess/'+r[0],T('التقييمات','Assessments'),name);
+  if(r[4])links+=chip('#/lesson-assess/'+r[4],T('تقييمات الدروس','Lesson assessments'),name);
+  if(r[5])links+=chip('#/final/'+r[5],T('المراجعة النهائية','Final revision'),name);
+  return '<section class="ds-card"><span class="ds-tag ds-ltr">'+esc(r[1])+'</span><h3>'+esc(name)+'</h3><div class="ds-chips">'+links+'</div></section>';
+ }).join('');
+ return '<section class="ds-hero"><h1>'+esc(T('التدريب','Practice'))+'</h1><p class="ds-sub">'+esc(T('اختار صفك، وابدأ من التقييمات أو من تقييمات الدروس.','Pick your grade, then start with its assessments or its lesson assessments.'))+'</p></section><div class="ds-grid ds-grid--2">'+cards+'</div>';
+});
 DS.route('/me',function(){
  DS.tab('me');DS.title(DS.t('الإعدادات','Settings'),'Settings');
  var th=DS.themePref(),lg=DS.lang();
