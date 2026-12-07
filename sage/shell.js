@@ -13,6 +13,7 @@ DS.route('/page/:file',function(c){
 DS.route('/g/:g',function(c){setTimeout(function(){DS.go('#/grade/'+c.params.g)},0);return ''});
 var SIDX=null,SIP=null;
 function siLoad(){if(SIP)return SIP;SIP=fetch('../search-index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []}).then(function(j){SIDX=j||[];return SIDX});return SIP}
+function siNoAl(s){return String(s==null?'':s).split(' ').map(function(w){return (w.length>3&&w.slice(0,2)==='\u0627\u0644')?w.slice(2):w}).join(' ')}
 function siNorm(s){return String(s==null?'':s).toLowerCase().replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\s+/g,' ').trim()}
 var SIAR={};[['عائلة','family'],['عائلتي','family'],['عائلتى','family'],['أسرتي','family'],['اسرتي','family'],['أسرة','family'],['الوحدة','unit'],['وحدة','unit'],['الدرس','lesson'],['درس','lesson'],['مراجعة','review'],['المراجعة','review'],['امتحان','exam'],['اختبار','quiz'],['حضانة','kindergarten'],['ابتدائي','primary'],['اعدادي','preparatory'],['الاعدادية','preparatory'],['درجات','grades'],['الصفوف','grades'],['فيديو','video'],['شرح','explanation'],['تدريب','practice']].forEach(function(p){SIAR[siNorm(p[0])]=p[1]});function siHref(u){u=String(u||'');
  if(/^watch\.html\?lesson=/.test(u))return '#/watch/'+u.split('lesson=')[1];
@@ -26,10 +27,10 @@ DS.route('/search',function(){
 D.addEventListener('input',function(e){
  var t=e.target;if(!t||t.id!=='sr-q')return;
  var out=D.getElementById('sr-out');if(!out)return;
- var q=siNorm(t.value);
+ var q=siNoAl(siNorm(t.value));
  if(q.length<2){out.innerHTML='<p class="ds-sub">'+DS.t('\u0627\u0643\u062a\u0628 \u062d\u0631\u0641\u064a\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.','Type at least two letters.')+'</p>';return}
  siLoad().then(function(list){
-  var qs=[q],qm=q.split(' ').map(function(w){return SIAR[w]||w}).join(' ');if(qm!==q)qs.push(qm);var hits=[];for(var i=0;i<list.length&&hits.length<40;i++){var it=list[i];var hay=siNorm(it.t+' '+it.k);for(var jj=0;jj<qs.length;jj++){if(hay.indexOf(qs[jj])>-1){hits.push(it);break}}}
+  var qs=[q],qm=q.split(' ').map(function(w){return SIAR[w]||w}).join(' ');if(qm!==q)qs.push(qm);var hits=[];for(var i=0;i<list.length&&hits.length<40;i++){var it=list[i];var hay=siNoAl(siNorm(it.t+' '+it.k));for(var jj=0;jj<qs.length;jj++){if(hay.indexOf(qs[jj])>-1){hits.push(it);break}}}
   if(!hits.length){out.innerHTML='<p class="ds-sub">'+DS.t('\u0645\u0641\u064a\u0634 \u0646\u062a\u0627\u064a\u062c \u0644\u0644\u0628\u062d\u062b \u062f\u0647.','No results for that search.')+'</p>';return}
   var h='<p class="ds-sub">'+DS.num(hits.length)+' '+DS.t('\u0646\u062a\u064a\u062c\u0629','results')+'</p>';
   hits.forEach(function(it){h+='<a class="ds-rowlink" href="'+siHref(it.u)+'"><span class="tx"><b>'+DS.esc(it.t||'')+'</b><small>'+DS.esc(it.y||'')+'</small></span><span aria-hidden="true">\u203a</span></a>'});
