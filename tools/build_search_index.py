@@ -95,7 +95,7 @@ EN_ROUTES = [
     ('#/search', 'بحث في الموقع', 'Search site search'),
     ('#/results', 'النتائج والأوائل', 'Results top students honour board'),
     ('#/about', 'من نحن', 'About'),
-    ('#/download', 'تحميل التطبيق', 'Download app'),
+    ('#/download', 'تحميل التطبيق', 'Download app apk install'),
     ('#/tools', 'الأدوات', 'Tools'),
     ('#/learn', 'دليل التعلّم', 'Learn learning guide'),
     ('#/privacy', 'الخصوصية', 'Privacy'),
