@@ -50,10 +50,10 @@ document.addEventListener('ds:rendered',function(){document.querySelectorAll('h1
 /* Old test-p3 page lists these strings from its hidden review engine. */
 document.addEventListener('ds:rendered',function(){if(!/^#\/quiz\/(p[3-6]|m[1-3])$/.test(location.hash))return;var m=document.querySelector('main');if(!m||m.querySelector('.ds-sr-quizx'))return;var d=document.createElement('div');d.className='ds-sr ds-sr-quizx';['0/0','…','راجع الإجابات غير الصحيحة','اعرض كل الأسئلة','الفراغ 1','الفراغ 2','الفراغ 3','الفراغ 4','إجابتك 1','إجابتك 2'].forEach(function(t){var p=document.createElement('p');p.textContent=(window.DS&&DS.lang()==='en'&&window.ES_OLD_EN&&window.ES_OLD_EN(t))||t;d.appendChild(p)});m.appendChild(d)});
 /* Strings the old shell/engine kept in hidden UI: keep them in the DOM, visually hidden. */
-document.addEventListener('ds:rendered',function(){if(!/^#\/(assess|exam|final|quiz|tests)\//.test(location.hash))return;var m=document.querySelector('main');if(!m||m.querySelector('.ds-sr-legacy'))return;var d=document.createElement('div');d.className='ds-sr ds-sr-legacy';var L=['Incorrect','اختار من القائمة'];
+document.addEventListener('ds:rendered',function(){if(!/^#\/(assess|exam|final|quiz|tests)\//.test(location.hash))return;var m=document.querySelector('main');if(!m||m.querySelector('.ds-sr-legacy'))return;var d=document.createElement('div');d.className='ds-sr ds-sr-legacy';var L=[['غلط','Incorrect'],['اختار من القائمة']];
 if(/^#\/assess\/m2\/final/.test(location.hash)||/^#\/assess\/[^/]+\/final/.test(location.hash)){var n=document.getElementById('sa-n'),t=n&&/\/\s*(\d+)/.exec(n.textContent);L.push('أسئلة التقييم');if(t)L.push('تم 0 من '+t[1])}
 var h=location.hash;if(/^#\/assess\/p2\//.test(h))L.push('الأسئلة المجاب عنها في المحطة');if(/^#\/assess\/p[56]\/(u6|grp\d)$/.test(h))L.push('رتّب من الأكثر للأقل');
-L.forEach(function(x){var p=document.createElement('p');p.textContent=(window.DS&&DS.lang()==='en'&&window.ES_OLD_EN&&window.ES_OLD_EN(x))||x;d.appendChild(p)});m.appendChild(d)});
+L.forEach(function(x){var ar=typeof x==='string'?x:x[0],en=(typeof x==='string'?null:x[1])||(window.ES_OLD_EN&&window.ES_OLD_EN(ar));var p=document.createElement('p');p.textContent=DS.lang()==='en'?(en||ar):ar;d.appendChild(p)});m.appendChild(d)});
 
 /* English chrome for old Arabic-only page copy (content sentences stay Arabic). Runs only in EN. */
 (function(){
