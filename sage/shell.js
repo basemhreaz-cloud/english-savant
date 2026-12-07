@@ -61,14 +61,13 @@ DS.route('/practice',function(){
  DS.tab('practice');DS.title('التدريب','Practice');
  var T=DS.t,esc=DS.esc;
  var GR=[['kg1','KG1','أولى حضانة','Kindergarten 1',null,null],['kg2','KG2','تانية حضانة','Kindergarten 2',null,null],['p1','P1','الصف الأول الابتدائي','Primary 1','p1','p1'],['p2','P2','الصف التاني الابتدائي','Primary 2','p2','p2'],['p3','P3','الصف التالت الابتدائي','Primary 3','p3','p3'],['p4','P4','الصف الرابع الابتدائي','Primary 4','p4','p4'],['p5','P5','الصف الخامس الابتدائي','Primary 5','p5','p5'],['p6','P6','الصف السادس الابتدائي','Primary 6','p6','p6'],['m1','M1','الصف الأول الإعدادي','Preparatory 1','prep1','prep1'],['m2','M2','الصف التاني الإعدادي','Preparatory 2','prep2','prep2'],['m3','M3','الصف التالت الإعدادي','Preparatory 3','prep3','prep3']];
- function btn(href,label,grade,block){return '<a class="ds-btn ds-btn--soft'+(block?' ds-btn--block':'')+'" href="'+href+'" aria-label="'+esc(label+' · '+grade)+'">'+esc(label)+'</a>'}
+ function btn(href,label,grade){return '<a class="ds-btn ds-btn--soft ds-btn--block" style="margin-top:8px" href="'+href+'" aria-label="'+esc(label+' · '+grade)+'">'+esc(label)+'</a>'}
  var cards=GR.map(function(r){
   var name=T(r[2],r[3]);
-  var body;
-  if(r[4])body='<div class="ds-grid ds-grid--2">'+btn('#/assess/'+r[0],T('التقييمات','Assessments'),name)+btn('#/lesson-assess/'+r[4],T('تقييمات الدروس','Lesson assessments'),name)+'</div>';
-  else body=btn('#/assess/'+r[0],T('التقييمات','Assessments'),name,true);
-  var fin=r[5]?'<a class="ds-btn ds-btn--soft ds-btn--block" style="margin-top:8px" href="#/final/'+r[5]+'" aria-label="'+esc(T('المراجعة النهائية','Final revision')+' · '+name)+'">'+esc(T('المراجعة النهائية','Final revision'))+'</a>':'';
-  return '<section class="ds-card ds-card--tight"><span class="ds-tag ds-ltr">'+esc(r[1])+'</span><h3>'+esc(name)+'</h3><div style="margin-top:8px">'+body+'</div>'+fin+'</section>';
+  var b=btn('#/assess/'+r[0],T('التقييمات','Assessments'),name);
+  if(r[4])b+=btn('#/lesson-assess/'+r[4],T('تقييمات الدروس','Lesson assessments'),name);
+  if(r[5])b+=btn('#/final/'+r[5],T('المراجعة النهائية','Final revision'),name);
+  return '<section class="ds-card ds-card--tight"><span class="ds-tag ds-ltr">'+esc(r[1])+'</span><h3>'+esc(name)+'</h3>'+b+'</section>';
  }).join('');
  return '<section class="ds-hero"><h1>'+esc(T('التدريب','Practice'))+'</h1><p class="ds-sub">'+esc(T('اختار صفك، وابدأ من التقييمات أو من تقييمات الدروس.','Pick your grade, then start with its assessments or its lesson assessments.'))+'</p></section><div class="ds-grid">'+cards+'</div>';
 });
