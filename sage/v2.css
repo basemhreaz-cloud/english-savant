@@ -57,3 +57,5 @@ html[data-theme=dark][dir=ltr] .ds-footmark img.ltr.white{display:inline-block}
 .ds-pill{top:calc(60px + 12px)!important}
 body.ds{padding-top:60px}
 @media(min-width:900px){.ds-brandbar{height:64px}.ds-brandbar img.lk{height:48px}.ds-pill{top:calc(64px + 12px)!important}body.ds{padding-top:64px}}
+
+@media(min-width:900px){body.ds .ds-rail{top:64px;height:calc(100% - 64px)}}
