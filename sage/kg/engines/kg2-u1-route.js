@@ -52,6 +52,38 @@
     }
     player.play().catch(function () { if (btn) btn.removeAttribute('aria-busy') });
   }
+  function playSeq(btn, ids) {
+    if (!ids || !ids.length) return;
+    if (!player) player = new Audio();
+    player.pause();
+    btn.setAttribute('aria-busy', 'true');
+    var i = 0, done = false;
+    var advance = function () {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      player.onended = null; player.onerror = null; player.onloadedmetadata = null;
+      step();
+    };
+    var timer = null;
+    var step = function () {
+      if (i >= ids.length) { btn.removeAttribute('aria-busy'); return; }
+      var src = clip(ids[i++]);
+      if (!src) { step(); return; }
+      done = false;
+      player.src = src;
+      player.onended = advance;
+      player.onerror = advance;
+      player.onloadedmetadata = function () {
+        var d = (isFinite(player.duration) && player.duration > 0) ? player.duration * 1000 : 1800;
+        clearTimeout(timer);
+        timer = setTimeout(advance, d + 400);
+      };
+      player.play().catch(function () { advance() });
+    };
+    step();
+  }
+
   function playBtn(id, label) {
     if (!id || !AUDIO[id]) return '';
     return '<button type="button" class="k2u-play" data-audio="' + esc(id) + '" aria-label="' + esc(label || t('اسمع', 'Listen')) + '">▶</button>';
@@ -216,26 +248,7 @@
       var picBtn = e.target.closest ? e.target.closest('.k2u1-pic[data-pair]') : null;
       if (picBtn) {
         var pair = (picBtn.getAttribute('data-pair') || '').split('|');
-        var seq = [pair[0], pair[1]].filter(function (x) { return x && AUDIO[x] });
-        if (seq.length) {
-          if (!player) player = new Audio();
-          player.pause();
-          picBtn.setAttribute('aria-busy', 'true');
-          var k = 0;
-          var nextClip = function () {
-            if (k >= seq.length) {
-              picBtn.removeAttribute('aria-busy');
-              player.onended = null; player.onerror = null;
-              return;
-            }
-            var src2 = clip(seq[k++]);
-            player.onended = nextClip;
-            player.onerror = nextClip;
-            player.src = src2;
-            player.play().catch(function () { picBtn.removeAttribute('aria-busy') });
-          };
-          nextClip();
-        }
+        playSeq(picBtn, [pair[0], pair[1]].filter(function (x) { return x && AUDIO[x] }));
         return;
       }
       var kite = e.target.closest ? e.target.closest('[data-kite]') : null;
