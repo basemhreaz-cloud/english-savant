@@ -16,7 +16,7 @@ var CSS='<style>'+
 '.tr-card h2{font-size:17px;margin:0 0 10px}'+
 '.tr-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}'+
 '.tr-bar label,.tr-lab{display:block;font-size:12px;color:var(--ds-ink2,#5b5568);margin:0 0 4px}'+
-'.tr-bar select{width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid var(--ds-edge,#1A124526);background:var(--ds-bg,#FFF3E8);font:inherit;color:inherit}'+
+'.ds-select:has(#tr-dir) .ds-select-list li,.ds-select:has(#tr-aidir) .ds-select-list li{direction:ltr;text-align:right}'+'.tr-bar select{width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid var(--ds-edge,#1A124526);background:var(--ds-bg,#FFF3E8);font:inherit;color:inherit}'+
 '.tr-out{min-height:96px;border-radius:14px;padding:12px;background:var(--ds-bg,#FFF3E8);border:1px solid var(--ds-edge,#1A124526)}'+
 '.tr-ex{margin:0 0 8px;font-size:15px;color:var(--ds-ink2,#5b5568)}'+
 '.tr-ex[dir=ltr]{text-align:left}.tr-word[dir=ltr]{text-align:left}'+
@@ -90,11 +90,11 @@ DS.route('/translator',function(){DS.tab('practice');DS.title('المترجم','
     root.querySelector('#tr-grade').innerHTML=opts(GRADES,state.grade);
     [].forEach.call(root.querySelectorAll('select[name="direction"], #tr-aidir'),function(sel){
       sel.innerHTML=opts(DIRS,state.dir);
-      sel.onchange=function(){state.dir=sel.value};
+      sel.onchange=function(){syncDir(sel.value,sel);state.idx=0;paintPhrase(root)};
     });
     paintPhrase(root);
     if(DS.select)DS.select.enhance(root);
-    root.querySelector('#tr-dir').onchange=function(e){state.dir=e.target.value;state.idx=0;paintPhrase(root)};
+    function syncDir(v,src){state.dir=v;[].forEach.call(root.querySelectorAll('select[name="direction"], #tr-dir, #tr-aidir'),function(s){if(s!==src&&s.value!==v){s.value=v;s.dispatchEvent(new Event('change'))}})}
     root.querySelector('#tr-phrase').onchange=function(e){state.idx=Number(e.target.value);paintPhrase(root)};
     root.querySelector('#tr-speak').onclick=function(){var p=PHRASES[state.idx]||PHRASES[0];speak(p[0],this)};
     root.querySelector('#tr-copy').onclick=function(){var b=this,p=PHRASES[state.idx]||PHRASES[0];
@@ -106,12 +106,7 @@ DS.route('/translator',function(){DS.tab('practice');DS.title('المترجم','
       var form=e.target,out=root.querySelector('#tr-aiout'),btn=form.querySelector('button[type=submit]');
       var data={mode:'translate',grade:root.querySelector('#tr-grade').value,text:String(root.querySelector('#tr-text').value||'').trim(),direction:(function(){
         var sel=form.querySelector('select[name="direction"]')||root.querySelector('select[name="direction"]')||root.querySelector('#tr-aidir');
-        var dir=sel?sel.value:state.dir;
-        var wrap=sel&&sel.closest?sel.closest('.ds-select'):null;
-        var shown=wrap&&wrap.querySelector('.ds-select-btn')?wrap.querySelector('.ds-select-btn').textContent:'';
-        if(/Arabic\s*\u2192\s*English/.test(shown))dir='ar-en';
-        else if(/English\s*\u2192\s*Arabic/.test(shown))dir='en-ar';
-        return dir;
+        return sel&&sel.value?sel.value:state.dir;
       })()};
       if(!data.text){out.innerHTML='<p class="tr-err">'+h(tx('اكتب كلمة أو جملة دراسية أولًا.','Write a study word or sentence first.'))+'</p>';return}
       ask2(data,btn,out).then(function(r){cool(btn,Math.max(0,CD-(Date.now()-state.last)),out);
