@@ -16,6 +16,7 @@ function siLoad(){if(SIP)return SIP;SIP=fetch('../search-index.json',{cache:'no-
 function siNoAl(s){return String(s==null?'':s).split(' ').map(function(w){return (w.length>3&&w.slice(0,2)==='\u0627\u0644')?w.slice(2):w}).join(' ')}
 function siNorm(s){return String(s==null?'':s).toLowerCase().replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\s+/g,' ').trim()}
 var SIAR={};[['عائلة','family'],['عائلتي','family'],['عائلتى','family'],['أسرتي','family'],['اسرتي','family'],['أسرة','family'],['الوحدة','unit'],['وحدة','unit'],['الدرس','lesson'],['درس','lesson'],['مراجعة','review'],['المراجعة','review'],['امتحان','exam'],['اختبار','quiz'],['حضانة','kindergarten'],['ابتدائي','primary'],['اعدادي','preparatory'],['الاعدادية','preparatory'],['درجات','grades'],['الصفوف','grades'],['فيديو','video'],['شرح','explanation'],['تدريب','practice']].forEach(function(p){SIAR[siNorm(p[0])]=p[1]});function siHref(u){u=String(u||'');
+ if(/^#\//.test(u))return u;
  if(/^watch\.html\?lesson=/.test(u))return '#/watch/'+u.split('lesson=')[1];
  if(/^[a-z0-9][a-z0-9-]*\.html$/i.test(u))return '#/page/'+u;
  return '#/page/'+u}
