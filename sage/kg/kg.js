@@ -247,7 +247,13 @@ function hydrate(id){
  load().then(function(data){
   root=document.getElementById('k2u-root');if(!root)return;
   var u=data&&data.units?data.units[id]:null;
-  if(!u){root.innerHTML='<h1>'+esc(t('الوحدة غير متاحة','Unit not available'))+'</h1><p class="k2u-note">'+esc(t('ارجع لصفحة KG2 واختار وحدة متاحة.','Go back to KG2 and pick an available unit.'))+'</p>';return}
+  if(!u){
+   var sc=document.createElement('script');
+   sc.src='kg/engines/kg2-u1-route.js?v='+build();
+   var fallback=function(){var r2=document.getElementById('k2u-root');if(r2){r2.innerHTML='<h1>'+esc(t('الوحدة غير متاحة','Unit not available'))+'</h1><p class="k2u-note">'+esc(t('ارجع لصفحة KG2 واختار وحدة متاحة.','Go back to KG2 and pick an available unit.'))+'</p>'}};
+   sc.onload=function(){var r2=document.getElementById('k2u-root');if(window.K2U1&&r2){try{window.K2U1.mount(r2,id)}catch(e){fallback()}}else{fallback()}};
+   sc.onerror=fallback;
+   document.head.appendChild(sc);return}
   var unit=u.unit||{},acts=u.activities||[],a=ar();
   var title=a?(unit.title_ar||unit.title_en):(unit.title_en||unit.title_ar);
   var practice={'kg2-t1-u2':2,'kg2-t1-u3':3,'kg2-t1-u4':4}[id];
@@ -260,7 +266,7 @@ function hydrate(id){
    (practice?'<div class="k2u-row"><a class="ds-btn ds-btn--soft" href="#/kg/2/practice/'+practice+'">'+esc(t('ألعاب وتدريبات الوحدة','Unit games and practice'))+'</a></div>':'')+
    (id==='kg2-t1-review'?lettersRow(acts):'')+
    '<div class="k2u-tiles">'+tiles+'</div>'+
-   '<p class="k2u-note">'+esc(t('اضغط ▶ تسمع المطلوب. الأنشطة نفسها بتفتح في صفحة الدرس.','Tap ▶ to hear the instruction. The activities themselves open in the lesson page.'))+'</p>';
+   '<p class="k2u-note">'+esc(t('اضغط ▶ تسمع المطلوب.','Tap ▶ to hear the instruction.'))+'</p>';
   root.addEventListener('click',function(e){
    var b=e.target.closest?e.target.closest('[data-audio]'):null;
    if(b){e.preventDefault();play(b.getAttribute('data-audio'),b)}
