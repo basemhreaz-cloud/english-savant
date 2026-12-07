@@ -9,7 +9,7 @@ var DS=window.DS={version:1};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 DS.esc=esc;
 /* ---------- build id: every content fetch carries it, so a returning student never reads a stale file ---------- */
-DS.BUILD='v116';   /* bump together with CACHE in sw.js on every deploy; tools/check_build.py fails if they differ */
+DS.BUILD='v117';   /* bump together with CACHE in sw.js on every deploy; tools/check_build.py fails if they differ */
 (function(){var of=window.fetch;if(!of)return;window.fetch=function(input,init){try{var method=(init&&init.method)||(input&&input.method)||'GET';if(!/^GET$/i.test(method))return of.call(this,input,init);if(input instanceof URL)input=input.href;var abs=new URL(typeof input==='string'?input:(input&&input.url)||'',location.href);if(abs.origin!==location.origin||!/.(json|js|css|html|webmanifest)$/i.test(abs.pathname))return of.call(this,input,init);if(abs.searchParams.get('v')!==DS.BUILD)abs.searchParams.set('v',DS.BUILD);var nu=abs.href;if(typeof input==='string')return of.call(this,nu,init);return of.call(this,new Request(nu,input),init)}catch(e){}return of.call(this,input,init)}})();
 function arFix(s){return String(s==null?'':s).replace(/\u06A9/g,'\u0643').replace(/[\u06CC\u06D2]/g,'\u064A').replace(/[\u06C0\u06C1\u06C2\u06D5\u06BE]/g,'\u0647').replace(/\u06C3/g,'\u0629').replace(/[\u06F0-\u06F9]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-144)}).replace(/\u200C/g,'')}
 DS.arFix=arFix;
