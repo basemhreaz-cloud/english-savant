@@ -192,3 +192,87 @@ DS.route('/kg/2/practice/:n',function(ctx){
  setTimeout(function(){once()&&engine('kg-checks-engine.js')},0);return h;
 })});
 })();
+
+
+/* ---- KG2 unit lessons in the shell: one template for u2, u3, u4 and the review ---- */
+(function(){
+'use strict';
+var UNITS=null,AUDIO=null,PENDING=null,PLAYER=null;
+function build(){return (window.DS&&DS.BUILD)||'v'}
+function esc(s){return window.DS&&DS.esc?DS.esc(String(s==null?'':s)):String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+function ar(){return !(window.DS&&DS.lang&&DS.lang()==='en')}
+function t(a,e){return ar()||!e?a:e}
+function load(){
+ if(UNITS)return Promise.resolve(UNITS);
+ if(PENDING)return PENDING;
+ var v=build();
+ PENDING=Promise.all([
+  fetch('kg/engines/kg2-units.json?v='+v,{cache:'no-cache'}).then(function(r){return r.json()}),
+  fetch('kg/engines/kg2-unit-audio.json?v='+v,{cache:'no-cache'}).then(function(r){return r.json()})
+ ]).then(function(a){UNITS=a[0];AUDIO=a[1];return UNITS});
+ return PENDING;
+}
+function clip(id){if(!AUDIO||!id||!AUDIO.audio||!AUDIO.audio[id])return null;return '../'+AUDIO.audio[id].src}
+function play(id,btn){
+ var src=clip(id);if(!src)return;
+ if(!PLAYER)PLAYER=new Audio();
+ PLAYER.pause();PLAYER.src=src;
+ if(btn){btn.setAttribute('aria-busy','true');var d=function(){btn.removeAttribute('aria-busy')};PLAYER.onended=d;PLAYER.onerror=d}
+ PLAYER.play().catch(function(){if(btn)btn.removeAttribute('aria-busy')});
+}
+var CSS='<style>'+
+ '.k2u{padding-top:8px}'+
+ '.k2u-eyebrow{font-size:12px;color:var(--ds-ink2,#5b5568);margin:0 0 4px}'+
+ '.k2u h1{font-size:22px;line-height:1.4;margin:0 0 6px}'+
+ '.k2u-lead{color:var(--ds-ink2,#5b5568);margin:0 0 14px;line-height:1.7}'+
+ '.k2u-tiles{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 16px}'+
+ '.k2u-tile{display:flex;align-items:center;gap:10px;min-height:56px;padding:12px 14px;border:1px solid var(--ds-edge,#1A124526);border-radius:16px;background:var(--ds-glass,#fff)}'+
+ '.k2u-tile-t{flex:1 1 auto;font-weight:600;line-height:1.35}'+
+ '.k2u-play{flex:0 0 auto;width:44px;height:44px;border-radius:999px;border:1px solid var(--ds-edge,#1A124526);background:var(--ds-bg,#FFF3E8);font:inherit;font-size:16px}'+
+ '.k2u-play[aria-busy=true]{opacity:.6}'+
+ '.k2u-row{margin:0 0 14px}'+
+ '.k2u-h2{font-size:17px;margin:0 0 8px}'+
+ '.k2u-letters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}'+
+ '.k2u-letter{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--ds-edge,#1A124526);background:var(--ds-bg,#FFF3E8);font-weight:700}'+
+ '.k2u-note{color:var(--ds-ink2,#5b5568);font-size:13px;line-height:1.6}'+
+ '</style>';
+function lettersRow(acts){
+ var out=[],seen={};
+ acts.forEach(function(a){if(a.kind!=='review-letter'||!a.items)return;a.items.forEach(function(it){var g=it.ok;if(typeof g!=='string'||seen[g])return;seen[g]=1;out.push(g)})});
+ if(!out.length)return '';
+ return '<h2 class="k2u-h2">'+esc(t('الحروف','Letters'))+'</h2><div class="k2u-letters">'+out.map(function(g){return '<span class="k2u-letter" lang="en" dir="ltr">'+esc(g)+'</span>'}).join('')+'</div>';
+}
+function hydrate(id){
+ var root=document.getElementById('k2u-root');if(!root)return;
+ load().then(function(data){
+  root=document.getElementById('k2u-root');if(!root)return;
+  var u=data&&data.units?data.units[id]:null;
+  if(!u){root.innerHTML='<h1>'+esc(t('الوحدة غير متاحة','Unit not available'))+'</h1><p class="k2u-note">'+esc(t('ارجع لصفحة KG2 واختار وحدة متاحة.','Go back to KG2 and pick an available unit.'))+'</p>';return}
+  var unit=u.unit||{},acts=u.activities||[],a=ar();
+  var title=a?(unit.title_ar||unit.title_en):(unit.title_en||unit.title_ar);
+  var practice={'kg2-t1-u2':2,'kg2-t1-u3':3,'kg2-t1-u4':4}[id];
+  var tiles=acts.map(function(x){
+   var label=a?(x.title_ar||x.id):(x.title_en||x.title_ar||x.id);
+   var audio=x.instr||x.instruction_audio_ar||'';
+   return '<div class="k2u-tile"><span class="k2u-tile-t">'+esc(label)+'</span>'+(audio&&clip(audio)?'<button type="button" class="k2u-play" data-audio="'+esc(audio)+'" aria-label="'+esc(t('اسمع المطلوب','Listen to the instruction'))+'">&#9654;</button>':'')+'</div>';
+  }).join('');
+  root.innerHTML='<p class="k2u-eyebrow">'+esc(unit.eyebrow||'KG2')+'</p><h1>'+esc(title)+'</h1>'+
+   (practice?'<div class="k2u-row"><a class="ds-btn ds-btn--soft" href="#/kg/2/practice/'+practice+'">'+esc(t('ألعاب وتدريبات الوحدة','Unit games and practice'))+'</a></div>':'')+
+   (id==='kg2-t1-review'?lettersRow(acts):'')+
+   '<div class="k2u-tiles">'+tiles+'</div>'+
+   '<p class="k2u-note">'+esc(t('اضغط ▶ تسمع المطلوب. الأنشطة نفسها بتفتح في صفحة الدرس.','Tap ▶ to hear the instruction. The activities themselves open in the lesson page.'))+'</p>';
+  root.addEventListener('click',function(e){
+   var b=e.target.closest?e.target.closest('[data-audio]'):null;
+   if(b){e.preventDefault();play(b.getAttribute('data-audio'),b)}
+  });
+ },function(){
+  var r=document.getElementById('k2u-root');if(r)r.innerHTML='<h1>'+esc(t('تعذّر تحميل الدرس','Could not load the lesson'))+'</h1>';
+ });
+}
+DS.route('/kg/2/u/:unit',function(ctx){
+ DS.tab('grades');DS.title('KG2 · دروس الوحدة','KG2 · Unit lessons');
+ var id=String((ctx.params&&ctx.params.unit)||'').toLowerCase();
+ setTimeout(function(){hydrate(id)},0);
+ return CSS+'<div class="ds-stack k2u" id="k2u-root"><p class="k2u-lead">'+esc(t('بنجهّز الدرس…','Getting the lesson ready…'))+'</p></div>';
+});
+})();
