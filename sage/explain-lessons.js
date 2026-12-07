@@ -2,6 +2,8 @@
 (function(){
 'use strict';
 var h=DS.esc;
+var RELV='https://github.com/basemhreaz-cloud/english-savant/releases/download/lesson-videos/';
+function relv(u){u=u||'';return u.indexOf('videos/')===0?RELV+u.slice(7):u}
 var GRADES=[["all","كل الفيديوهات","All videos"],["general","شروحات عامة","General"],["m1","الأول الإعدادي","Grade 7"],["sa-g1","أول ابتدائي سعودي","Saudi G1"],["m2","الثاني الإعدادي","Grade 8"],["kg1","أولى حضانة · KG1","KG1"],["kg2","تانية حضانة · KG2","KG2"],["p1","الأول الابتدائي","Grade 1"],["p3","الثالث الابتدائي","Grade 3"],["p4","الرابع الابتدائي","Grade 4"],["p5","الخامس الابتدائي","Grade 5"],["p6","السادس الابتدائي","Grade 6"],["m3","الثالث الإعدادي","Grade 9"],["p2","الثاني الابتدائي","Grade 2"]];
 var UNITS=[["all","كل الوحدات","All units"],["1","الوحدة 1","Unit 1"],["2","الوحدة 2","Unit 2"],["3","الوحدة 3","Unit 3"],["4","الوحدة 4","Unit 4"],["5","الوحدة 5","Unit 5"],["6","الوحدة 6","Unit 6"]];
 var UMAP={"m1-u1": "1", "sa-g1-u1-lesson": "1", "m2-u1": "1", "kg1-t1-u1": "1", "kg2-t1-u1": "1", "p1-u1-full-lesson": "1", "p3-u1-lesson": "1", "p4-u1-lesson": "1", "p5-u1-lesson": "1", "p5-u1-full": "1", "p6-u1-lesson": "1", "m3-u1": "1", "m3-u1-full": "1", "p2-u1-lesson": "1", "p2-u1-full": "1", "m1-u2-lesson": "2", "sa-g1-u2-lesson": "2", "kg1-t1-u2": "2", "kg2-t1-u2": "2", "p1-u2-full-lesson": "2", "p3-u2-lesson": "2", "p3-u2-full": "2", "p4-u2-lesson": "2", "p4-u2-community": "2", "p5-u2-lesson": "2", "p5-u2-full": "2", "p6-u2-lesson": "2", "m3-u2-lesson": "2", "m3-u2-full": "2", "m2-u2-lesson": "2", "m2-u2": "2", "p2-u2": "2", "p2-u2-full": "2", "sa-g1-u3-lesson": "3", "kg1-t1-u3": "3", "kg2-t1-u3": "3", "p1-u3-full-lesson": "3", "p3-u3-lesson": "3", "p3-u3-full": "3", "p4-u3-lesson": "3", "p4-u3-full": "3", "p5-u3-lesson": "3", "p5-u3-full": "3", "m1-u3-lesson": "3", "p6-u3-lesson": "3", "m3-u3-lesson": "3", "m3-u3-full": "3", "m2-u3-lesson": "3", "m2-u3": "3", "p2-u3-lesson": "3", "p2-u3-full": "3", "sa-g1-u4-lesson": "4", "kg1-t1-u4": "4", "kg2-t1-u4": "4", "p1-u4-full-lesson": "4", "p4-u4-lesson": "4", "p4-u4-full": "4", "p5-u4-lesson": "4", "p5-u4-full": "4", "m1-u4-lesson": "4", "m3-u4-lesson": "4", "m3-u4-full": "4", "m2-u4": "4", "p3-u4-lesson": "4", "p3-u4-full": "4", "m2-u4-lesson": "4", "p6-u4-lesson": "4", "p2-u4-lesson": "4", "p2-u4-full": "4", "p1-u5-full-lesson": "5", "p4-u5-lesson": "5", "p4-u5-full": "5", "m1-u5-lesson": "5", "m3-u5-lesson": "5", "m3-u5-full": "5", "p5-u5-lesson": "5", "p5-u5-full": "5", "m2-u5-lesson": "5", "m2-u5": "5", "p6-u5-lesson": "5", "p2-u5-lesson": "5", "p2-u5-full": "5", "p3-u5-lesson": "5", "p3-u5-full": "5", "p1-u6-full-lesson": "6", "m1-u6-lesson": "6", "p4-u6-lesson": "6", "p4-u6-full": "6", "m2-u6-lesson": "6", "m2-u6": "6", "m3-u6-lesson": "6", "m3-u6-full": "6", "p2-u6-lesson": "6", "p2-u6-full": "6", "p5-u6-lesson": "6", "p5-u6-full": "6", "p3-u6-lesson": "6", "p3-u6": "6", "p6-u6-lesson": "6"};
@@ -43,8 +45,8 @@ function filtered(){
   });
 }
 function poster(it){
-  if(it.poster)return it.poster;
-  return 'video-covers/'+it.id+'.jpg';
+  if(it.poster)return relv(it.poster);
+  return '../video-covers/'+it.id+'.jpg';
 }
 function cardHtml(it){
   var play=it.soon?tx('قريبًا','Soon'):tx('شغّل الفيديو','Play video');
@@ -66,7 +68,7 @@ function open(id){
   var box=document.createElement('div');box.className='ls-over';
   var media='';
   if(it.youtube){media='<iframe src="https://www.youtube.com/embed/'+h(it.youtube)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+h(it.title)+'"></iframe>'}
-  else if(it.mp4){media='<video controls autoplay playsinline src="'+h(it.mp4)+'"></video>'}
+  else if(it.mp4){media='<video controls autoplay playsinline src="'+h(relv(it.mp4))+'" poster="'+h(relv(poster(it)))+'"></video>'}
   else{media='<p class="ls-meta" style="color:#fff">'+h(tx('الفيديو مش متاح دلوقتي.','This video is not available yet.'))+'</p>'}
   box.innerHTML=media+'<button type="button" class="ls-close">'+h(tx('إغلاق','Close'))+'</button>';
   box.addEventListener('click',function(e){if(e.target===box||e.target.className==='ls-close'){box.remove()}});

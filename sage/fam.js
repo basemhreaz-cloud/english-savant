@@ -3,6 +3,8 @@
 'use strict';
 var F=window.FAMD,esc=DS.esc,Q=new URLSearchParams(location.search);
 var BASE=Q.get('fambase')||window.FAM_BASE||'';
+var RELV='https://github.com/basemhreaz-cloud/english-savant/releases/download/lesson-videos/';
+function relv(u){u=u||'';return u.indexOf('videos/')===0?RELV+u.slice(7):u}
 var FAM=window.FAM={links:{}};
 function L(o){return o[DS.lang()]}
 function RT(h){
@@ -52,7 +54,7 @@ function videosRoute(ctx){
  return pre.then(function(items){
  if(items){var live=items.filter(function(l){return l.grade===g});
   if(live.length){var lab=x.cards[0].label,en=DS.lang()==='en';
-   x=Object.assign({},x,{cards:live.map(function(l){return {href:'watch.html?lesson='+l.id,img:l.poster||(l.mp4?l.mp4.replace(/\.mp4$/,'.jpg'):'https://i.ytimg.com/vi/'+l.youtube+'/hqdefault.jpg'),alt:l.title,chip:en?(F.parts[l.part]||l.part):l.part,title:l.title,dur:l.duration||'',label:lab}})})}}
+   x=Object.assign({},x,{cards:live.map(function(l){return {href:'watch.html?lesson='+l.id,img:relv(l.poster||(l.mp4?l.mp4.replace(/\.mp4$/,'.jpg'):'https://i.ytimg.com/vi/'+l.youtube+'/hqdefault.jpg')),alt:l.title,chip:en?(F.parts[l.part]||l.part):l.part,title:l.title,dur:l.duration||'',label:lab}})})}}
  if(x.cards.length){
   body='<div class="ds-grid fam-vgrid">'+x.cards.map(function(c){
    return A(c.href,'ds-card fam-vcard','<div class="ds-video"><img src="'+esc((/^https?:/.test(c.img)?'':BASE)+c.img)+'" alt="'+esc(c.alt)+'" loading="lazy" width="480" height="270"><span class="fam-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L10 4.74a1 1 0 0 0-1.5.86z"/></svg></span></div><span class="ds-tag">'+esc(c.chip)+'</span><h3 dir="auto">'+esc(c.title)+'</h3><p class="meta">'+(c.dur?ltr(c.dur)+' · ':'')+esc(c.label)+'</p>')}).join('')+'</div>';
@@ -69,8 +71,8 @@ function lessons(){return LJ||(LJ=fetch(BASE+'lessons.json?v=fam').then(function
 function unitOf(l){var m=/(?:^|-)u(\d+)(?:-|$)/.exec(l.id);if(m)return m[1];m=/Unit\s*(\d+)/i.exec(l.title||'');return m?m[1]:''}
 function player(l){
  var el;
- if(l.mp4){var v=/^[a-f0-9]{12}$/.test(l.media_version||'')?'?v='+l.media_version:'';var poster=l.poster||l.mp4.replace(/\.mp4$/,'.jpg');
-  return '<video controls playsinline preload="none" poster="'+esc(BASE+poster+v)+'" src="'+esc((/^https:/.test(l.mp4)?'':BASE)+l.mp4+v)+'" aria-label="'+esc(l.title)+'"></video>'}
+ if(l.mp4){var v=/^[a-f0-9]{12}$/.test(l.media_version||'')?'?v='+l.media_version:'';var mp4=relv(l.mp4),poster=relv(l.poster||l.mp4.replace(/\.mp4$/,'.jpg')),q=function(u){return /^https:\/\/github\.com\//.test(u)?'':v};
+  return '<video controls playsinline preload="none" poster="'+esc((/^https?:/.test(poster)?'':BASE)+poster+q(poster))+'" src="'+esc((/^https?:/.test(mp4)?'':BASE)+mp4+q(mp4))+'" aria-label="'+esc(l.title)+'"></video>'}
  if(/^[A-Za-z0-9_-]{11}$/.test(l.youtube||''))return '<iframe src="https://www.youtube.com/embed/'+esc(l.youtube)+'?autoplay=1" title="'+esc(l.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
  return '';
 }
@@ -83,12 +85,12 @@ function libRoute(){
   var gi=d.ar.grade_opts.map(function(o,i){return {v:o[0],ar:o[1],en:d.en.grade_opts[i][1]}});var gOld=gi.slice();gi.sort(function(a,b){var x=ORDER.indexOf(a.v),y=ORDER.indexOf(b.v);return (x<0?99:x)-(y<0?99:y)});
   var gname={};d.ar.grade_opts.forEach(function(o,i){gname[o[0]]=[o[1],d.en.grade_opts[i][1]]});
   var cards=d.ar.cards.map(function(c,i){var e=d.en.cards[i],l=byId[c.id];return {ar:c,en:e,l:l,g:l?l.grade:'',u:l?unitOf(l):''}});
-  var seenC={};d.ar.cards.forEach(function(c){seenC[c.id]=1});items.forEach(function(l){if(seenC[l.id]||!l.grade)return;var img=l.poster||(l.mp4?l.mp4.replace(/\.mp4$/,'.jpg'):'');var base={id:l.id,img:img,alt:l.title,title:l.title,dur:l.duration||'',aria:'شغّل '+l.title};cards.push({ar:Object.assign({part:l.part},base),en:Object.assign({part:(F.parts&&F.parts[l.part])||l.part},base),l:l,g:l.grade,u:unitOf(l)})});
+  var seenC={};d.ar.cards.forEach(function(c){seenC[c.id]=1});items.forEach(function(l){if(seenC[l.id]||!l.grade)return;var img=relv(l.poster||(l.mp4?l.mp4.replace(/\.mp4$/,'.jpg'):''));var base={id:l.id,img:img,alt:l.title,title:l.title,dur:l.duration||'',aria:'شغّل '+l.title};cards.push({ar:Object.assign({part:l.part},base),en:Object.assign({part:(F.parts&&F.parts[l.part])||l.part},base),l:l,g:l.grade,u:unitOf(l)})});
   var html=crumbsOf(d)+head(d,{}).replace('<span class="ds-tag">','<span class="ds-tag vh">')+
   '<div class="fam-filters"><div class="grp"><label for="video-grade">'+esc(x.labels[0])+'</label><select id="video-grade" data-ds-select data-f="g">'+gOld.map(function(o){return '<option value="'+esc(o.v)+'"'+(o.v==='all'?' selected':'')+'>'+esc(DS.t(o.ar,o.en))+'</option>'}).join('')+'</select></div>'+
   '<div class="grp"><label for="video-unit">'+esc(x.labels[1])+'</label><select id="video-unit" data-ds-select data-f="u">'+d.ar.unit_opts.map(function(o,i){return '<option value="'+esc(o[0])+'"'+(o[0]==='all'?' selected':'')+'>'+esc(DS.t(o[1],d.en.unit_opts[i][1]))+'</option>'}).join('')+'</select></div></div>'+
   '<p class="ds-sub fam-count" id="fam-count" role="status"></p><div class="fam-groups" id="fam-lib">'+gi.filter(function(o){return o.v!=='all'}).map(function(o){var mine=cards.filter(function(c){return c.g===o.v});if(!mine.length)return '';return '<section class="ds-card fam-grp" data-g="'+esc(o.v)+'"><button type="button" class="fam-sum" aria-expanded="false"><b>'+esc(DS.t(o.ar,o.en))+'</b><span class="ds-tag">'+DS.num(mine.length)+'</span>'+DS.icon('chev')+'</button><div class="ds-grid fam-vgrid" inert>'+mine.map(function(c,i){var cc=DS.lang()==='en'?c.en:c.ar;
-   return '<article class="ds-card fam-vcard" data-g="'+esc(c.g)+'" data-u="'+esc(c.u)+'"><div class="ds-video" data-id="'+esc(cc.id)+'"><button type="button" class="fam-cover" data-lesson="'+esc(cc.id)+'" aria-label="'+esc(cc.aria)+'"><img src="'+esc(BASE+cc.img)+'" alt="'+esc(cc.alt)+'" loading="lazy" width="640" height="360"><span class="fam-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L10 4.74a1 1 0 0 0-1.5.86z"/></svg></span></button></div><h3 dir="ltr" class="ds-ltr">'+esc(cc.title)+'</h3><p class="meta">'+esc(cc.part)+' '+ltr(cc.dur)+'</p></article>'}).join('')+'</div></section>'}).join('')+'</div>'+
+   return '<article class="ds-card fam-vcard" data-g="'+esc(c.g)+'" data-u="'+esc(c.u)+'"><div class="ds-video" data-id="'+esc(cc.id)+'"><button type="button" class="fam-cover" data-lesson="'+esc(cc.id)+'" aria-label="'+esc(cc.aria)+'"><img src="'+esc((/^https?:/.test(cc.img)?'':BASE)+cc.img)+'" alt="'+esc(cc.alt)+'" loading="lazy" width="640" height="360"><span class="fam-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L10 4.74a1 1 0 0 0-1.5.86z"/></svg></span></button></div><h3 dir="ltr" class="ds-ltr">'+esc(cc.title)+'</h3><p class="meta">'+esc(cc.part)+' '+ltr(cc.dur)+'</p></article>'}).join('')+'</div></section>'}).join('')+'</div>'+
   '<div class="ds-empty" id="fam-none" hidden><p>'+esc(DS.t('مفيش فيديوهات بالاختيار ده. جرّب اختيار تاني.','No videos match this choice. Try another one.'))+'</p></div>';
   setTimeout(function(){
    var root=document.getElementById('fam-lib');if(!root)return;
