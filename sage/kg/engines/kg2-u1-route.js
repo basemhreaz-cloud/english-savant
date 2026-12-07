@@ -6,6 +6,16 @@
    kg/engines/kg2-units.json. Nothing here runs on its own. */
 (function () {
   'use strict';
+  var EN = {
+    'k2u1-a1': 'Listen and copy the action',
+    'k2u1-a2': 'I can say a sentence',
+    'k2u1-a3': 'Trace J, j, K and k',
+    'k2u1-a4': 'Count and trace 1 and 2',
+    'k2u1-a5': 'Listen and copy the song',
+    'k2u1-a6': 'Talk about playing nicely',
+    'k2u1-a7': 'Find the K and k kites',
+    'k2u1-story': 'The movements story with Karma and Jad'
+  };
   var DATA = null, PENDING = null, AUDIO = {}, player = null, SEL = null;
   var A = '../assets/kg2/u1/';
 
@@ -153,7 +163,7 @@
     var title = ar ? (unit.title_ar || unit.title_en) : (unit.title_en || unit.title_ar);
     var practice = { 'kg2-t1-u1': 1 }[id] || 1;
     var tiles = acts.map(function (a, i) {
-      var label = a.title_ar || a.id;
+      var label = t(a.title_ar || a.id, EN[a.id] || a.title_ar || a.id);
       var audio = Array.isArray(a.instruction_audio_ar) ? a.instruction_audio_ar[0] : (a.instruction_audio_ar || a.instr || '');
       return '<button type="button" class="k2u-tile" data-act="' + esc(a.id) + '" data-i="' + i + '" aria-pressed="false">' +
         '<span class="k2u-tile-t">' + esc(label) + '</span>' +
@@ -179,7 +189,7 @@
       if (was) { panel.innerHTML = ''; selected = null; return; }
       btn.setAttribute('aria-pressed', 'true');
       selected = a.id;
-      panel.innerHTML = '<h2 class="k2u1-h2">' + esc(a.title_ar || a.id) + '</h2>' +
+      panel.innerHTML = '<h2 class="k2u1-h2">' + esc(t(a.title_ar || a.id, EN[a.id] || a.title_ar || a.id)) + '</h2>' +
         (a.help ? '<p class="k2u1-meaning">' + esc(a.help) + '</p>' : '') +
         (a.parent_text_ar ? '<p class="k2u1-meaning">' + esc(a.parent_text_ar) + '</p>' : '') +
         content(a, d);
