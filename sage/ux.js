@@ -193,7 +193,7 @@ function observe(root){
 function load(src){return new Promise(function(ok){var s=document.createElement('script');s.src=BASE+src;s.onload=s.onerror=function(){ok()};document.head.appendChild(s)})}
 var aux=null;
 function needAux(){return aux||(aux=Promise.all([load('fx.js'),load('es-written-ai.js')]))}
-window.ESInterface=window.ESInterface||{bindExplanation:function(p,q){if(lang()==='en'&&q&&q.explanation_en){p.textContent=q.explanation_en}},getLanguage:lang,translate:T};
+window.ESInterface=window.ESInterface||{bindExplanation:function(p,q){if(lang()==='en'&&q&&q.explanation_en){p.textContent=String(q.explanation_en).replace(/([!?؟])\s*\./g,'$1').replace(/\.\s*\./g,'.')}},getLanguage:lang,translate:T};
 
 ESX.data=window.ESX_DATA||'';
 var pending=null;
