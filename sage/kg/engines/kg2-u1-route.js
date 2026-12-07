@@ -260,13 +260,31 @@
     };
   }
 
+  var ID = null, OBS = null;
+  function ensure() {
+    var r = document.getElementById('k2u-root');
+    if (!r || !DATA || !ID) return;
+    if (r.dataset.k2u1 === ID && r.querySelector('.k2u-tile')) return;
+    render(r, ID, DATA);
+    r.dataset.k2u1 = ID;
+  }
   function mount(root, id) {
-    if (!root) return;
-    load().then(function (d) { render(root, String(id || '').toLowerCase(), d) })
-      .catch(function () {
-        root.innerHTML = '<h1>' + esc(t('الوحدة غير متاحة', 'Unit not available')) + '</h1><p class="k2u-note">' +
-          esc(t('ارجع لصفحة KG2 واختار وحدة متاحة.', 'Go back to KG2 and pick an available unit.')) + '</p>';
-      });
+    ID = String(id || '').toLowerCase();
+    load().then(function (d) {
+      DATA = d;
+      ensure();
+      setTimeout(ensure, 400);
+      setTimeout(ensure, 1200);
+      if (!OBS && window.MutationObserver) {
+        OBS = new MutationObserver(function () { ensure() });
+        OBS.observe(document.body, { childList: true, subtree: true });
+      }
+    }).catch(function () {
+      var r = document.getElementById('k2u-root');
+      if (!r) return;
+      r.innerHTML = '<h1>' + esc(t('الوحدة غير متاحة', 'Unit not available')) + '</h1><p class="k2u-note">' +
+        esc(t('ارجع لصفحة KG2 واختار وحدة متاحة.', 'Go back to KG2 and pick an available unit.')) + '</p>';
+    });
   }
 
   window.K2U1 = { mount: mount };
