@@ -3,9 +3,12 @@
 (() => {
   "use strict";
   const endpoint = "https://english-savant-ai.basemhreaz.workers.dev/grade";
+  function arfix(s) {
+    return String(s == null ? "" : s).replace(/\u06A9/g, "\u0643").replace(/[\u06CC\u06D2]/g, "\u064A").replace(/[\u06C0\u06C1\u06C2\u06D5\u06BE]/g, "\u0647").replace(/\u06C3/g, "\u0629").replace(/[\u06F0-\u06F9]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 144) }).replace(/\u200C/g, "");
+  }
   function el(tag, text, cls) {
     const e = document.createElement(tag);
-    if (text) e.textContent = text;
+    if (text) e.textContent = arfix(text);
     if (cls) e.className = cls;
     return e;
   }
