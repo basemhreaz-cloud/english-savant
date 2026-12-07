@@ -70,12 +70,12 @@ function cool(btn,ms,out){
   btn.textContent=waitLabel(Math.ceil(ms/1000));setTimeout(tick,250)
 }
 function ask(data,button,out){
-  if(Date.now()-state.last<CD){var w=CD-(Date.now()-state.last),e=new Error(tx('الخدمة مشغولة دلوقتي. جرّب تاني بعد '+DS.num(Math.ceil(w/1000))+' ثانية.','The service is busy. Try again in '+Math.ceil(w/1000)+'s.'));e.wait=w;return Promise.reject(e)}
+  if(Date.now()-state.last<CD){var w=CD-(Date.now()-state.last),e=new Error(tx('الخدمة مشغولة دلوقتي. جرّب تاني كمان لحظات.','The service is busy. Try again in a moment.'));e.wait=w;return Promise.reject(e)}
   if(data.text&&personal(data.text))return Promise.reject(new Error(tx('احذف أي اسم أو رقم أو بيانات شخصية واكتب نصًا دراسيًا فقط.','Remove any name, number or personal detail and write study text only.')));
   state.last=Date.now();button.disabled=true;button.setAttribute('aria-busy','true');
   out.innerHTML='<p class="tr-note2">'+h(tx('بيجهّز لك الإجابة... قد يستغرق ده نصف دقيقة.','Preparing your answer... this can take about half a minute.'))+'</p>';
   var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},70000);
-  return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal}).then(function(res){return res.json().then(function(r){if(!res.ok){if(res.status===429){var ra=parseInt(res.headers.get('Retry-After'),10),w2=(isFinite(ra)&&ra>0)?Math.min(60000,Math.max(5000,ra*1000)):CD,e2=new Error(tx('الخدمة مشغولة دلوقتي. جرّب تاني بعد '+DS.num(Math.ceil(w2/1000))+' ثانية.','The service is busy. Try again in '+Math.ceil(w2/1000)+'s.'));e2.wait=w2;throw e2}throw new Error(r.message||tx('الخدمة غير متاحة الآن. جرّب لاحقًا أو استخدم العبارات الجاهزة تحت.','The service is not available now. Try later, or use the ready-made phrases below.'))}return r})}).catch(function(e){
+  return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal}).then(function(res){return res.json().then(function(r){if(!res.ok){if(res.status===429){var ra=parseInt(res.headers.get('Retry-After'),10),w2=(isFinite(ra)&&ra>0)?Math.min(60000,Math.max(5000,ra*1000)):CD,e2=new Error(tx('الخدمة مشغولة دلوقتي. جرّب تاني كمان لحظات.','The service is busy. Try again in a moment.'));e2.wait=w2;throw e2}throw new Error(r.message||tx('الخدمة غير متاحة الآن. جرّب لاحقًا أو استخدم العبارات الجاهزة تحت.','The service is not available now. Try later, or use the ready-made phrases below.'))}return r})}).catch(function(e){
     if(e&&e.name==='AbortError')throw new Error(tx('الطلب أخد وقت أطول من المتوقع. جرّب لاحقًا أو استخدم العبارات الجاهزة.','The request took longer than expected. Try later, or use the ready-made phrases.'));
     throw e;
   });
