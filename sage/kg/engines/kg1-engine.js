@@ -894,14 +894,15 @@
       const lnIds = lnPairs == null ? void 0 : lnPairs["ln-" + ls[index].id];
       const lnUrls = Array.isArray(lnIds) ? lnIds.map((id) => asset(id, "audio")) : null;
       const nameRow = el("div", "trace-tabs name-row");
+      const isEnUi = /^en/i.test(document.documentElement.lang || "") || document.documentElement.dir === "ltr";
       if (lnUrls && lnUrls.every(Boolean)) {
-        const nb = el("button", "letter-template-button", "اسمع اسم الحرف: " + ls[index].letter_name);
+        const nb = el("button", "letter-template-button", (isEnUi ? "Hear the letter name: " : "اسمع اسم الحرف: ") + ls[index].letter_name);
         nb.type = "button";
         nb.setAttribute("aria-label", "اسمع اسم الحرف " + ls[index].letter_name);
         nb.onclick = () => bus.playSequence(lnUrls);
         nameRow.append(nb);
       } else {
-        nameRow.append(el("p", "trace-caption", "اسم الحرف صوته قيد التجهيز."));
+        nameRow.append(el("p", "trace-caption", isEnUi ? "The letter name audio is being prepared." : "اسم الحرف صوته قيد التجهيز."));
       }
       head.append(nameRow);
       content.append(head);
