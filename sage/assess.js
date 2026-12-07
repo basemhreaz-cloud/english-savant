@@ -192,7 +192,7 @@ function mountQuiz(q,box){
   var body=E('div','ds-grid sa-body');body.id='quiz-body';box.appendChild(body);
   var dn=E('section','ds-card sa-done quiz-done');dn.id='quiz-done';dn.hidden=true;dn.appendChild(E('h2',null,q.done.h));var sc=E('span','ds-score sa-score');sc.id='done-score';dn.appendChild(sc);var msg=E('p','ds-sub');msg.id='done-msg';dn.appendChild(msg);
   var rb=E('button','ds-btn',q.done.retry,{type:'button',id:'quiz-retry'});rb.addEventListener('click',function(){pers.clear();DS.render()});dn.appendChild(rb);box.appendChild(dn);
-  function bump(){pt.textContent=DS.t('سؤال '+DS.num(done)+' من '+DS.num(total),'Question '+done+' of '+total);pbar.setAttribute('aria-valuenow',Math.round(total?done/total*100:0));pbar.firstChild.style.width=(total?done/total*100:0)+'%'}
+  function bump(){pt.textContent=DS.t('تمت الإجابة على '+DS.num(done)+' من '+DS.num(total),'Answered '+done+' of '+total);pbar.setAttribute('aria-valuenow',Math.round(total?done/total*100:0));pbar.firstChild.style.width=(total?done/total*100:0)+'%'}
   curNorm=qnorm;
   makeCards(body,q.d.questions,function(ok){done++;if(ok)score++;bump();
     if(done===total&&total>0){dn.hidden=false;sc.textContent=DS.num(score)+' / '+DS.num(total);var p=score/total;msg.textContent=p===1?'علامة كاملة! مستوى رائع':p>=.8?'ممتاز! قريب جدًا من العلامة الكاملة.':p>=.5?'كويس، راجع الغلط وحاول تاني.':'محتاج مراجعة، اتفرج على الدروس وجرب تاني.';dn.scrollIntoView({behavior:'smooth',block:'center'})}});
