@@ -88,7 +88,10 @@ DS.route('/translator',function(){DS.tab('practice');DS.title('المترجم','
     var root=document.getElementById('tr-root');if(!root)return;
     root.querySelector('#tr-dir').innerHTML=opts(DIRS,state.dir);
     root.querySelector('#tr-grade').innerHTML=opts(GRADES,state.grade);
-    root.querySelector('#tr-aidir').innerHTML=opts(DIRS,state.dir);
+    [].forEach.call(root.querySelectorAll('select[name="direction"], #tr-aidir'),function(sel){
+      sel.innerHTML=opts(DIRS,state.dir);
+      sel.onchange=function(){state.dir=sel.value};
+    });
     paintPhrase(root);
     if(DS.select)DS.select.enhance(root);
     root.querySelector('#tr-dir').onchange=function(e){state.dir=e.target.value;state.idx=0;paintPhrase(root)};
@@ -101,7 +104,15 @@ DS.route('/translator',function(){DS.tab('practice');DS.title('المترجم','
     root.querySelector('#tr-form').onsubmit=function(e){
       e.preventDefault();
       var form=e.target,out=root.querySelector('#tr-aiout'),btn=form.querySelector('button[type=submit]');
-      var data={mode:'translate',grade:root.querySelector('#tr-grade').value,text:String(root.querySelector('#tr-text').value||'').trim(),direction:root.querySelector('#tr-aidir').value};
+      var data={mode:'translate',grade:root.querySelector('#tr-grade').value,text:String(root.querySelector('#tr-text').value||'').trim(),direction:(function(){
+        var sel=form.querySelector('select[name="direction"]')||root.querySelector('select[name="direction"]')||root.querySelector('#tr-aidir');
+        var dir=sel?sel.value:state.dir;
+        var wrap=sel&&sel.closest?sel.closest('.ds-select'):null;
+        var shown=wrap&&wrap.querySelector('.ds-select-btn')?wrap.querySelector('.ds-select-btn').textContent:'';
+        if(/Arabic\s*\u2192\s*English/.test(shown))dir='ar-en';
+        else if(/English\s*\u2192\s*Arabic/.test(shown))dir='en-ar';
+        return dir;
+      })()};
       if(!data.text){out.innerHTML='<p class="tr-err">'+h(tx('اكتب كلمة أو جملة دراسية أولًا.','Write a study word or sentence first.'))+'</p>';return}
       ask2(data,btn,out).then(function(r){cool(btn,Math.max(0,CD-(Date.now()-state.last)),out);
         var text=DS.arFix(String(r.text||'')).replace(/^#{1,6}\s+/gm,'').replace(/\*\*/g,'').replace(/^\|[- :|]+\|$/gm,'').replace(/\|/g,' · ');
