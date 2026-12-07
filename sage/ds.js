@@ -8,6 +8,8 @@ var D=document,DE=D.documentElement,Q=new URLSearchParams(location.search);
 var DS=window.DS={version:1};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 DS.esc=esc;
+function arFix(s){return String(s==null?'':s).replace(/\u06A9/g,'\u0643').replace(/[\u06CC\u06D2]/g,'\u064A').replace(/[\u06C0\u06C1\u06C2\u06D5\u06BE]/g,'\u0647').replace(/\u06C3/g,'\u0629').replace(/[\u06F0-\u06F9]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-144)}).replace(/\u200C/g,'')}
+DS.arFix=arFix;
 DS.icon=function(n,cls){return '<svg viewBox="0 0 24 24" aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'>'+(IC[n]||'')+'</svg>'};
 /* ---------- storage (same keys as the old site: es-theme is JSON, es-interface-language is plain) ---------- */
 DS.store={get:function(k,d){try{var v=JSON.parse(localStorage.getItem('es-pv-'+k));return v==null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem('es-pv-'+k,JSON.stringify(v))}catch(e){}}};
