@@ -444,3 +444,13 @@ h1,h2,h3,h4,h5,h6{text-wrap:balance}
 p,li,figcaption,blockquote{text-wrap:pretty}
 /* English mode: English blocks that sit inside a right-to-left container must read left to right, while Arabic text keeps its own direction. */
 html[data-interface-language="en"] [dir="rtl"] :is(h1,h2,h3,h4,p,li,a,small,span,strong,b,td,th,label,figcaption){direction:ltr;unicode-bidi:plaintext;text-align:start}
+
+/* identity lockup in the legacy header */
+.es-lockup{display:inline-flex;align-items:center}
+.es-lockup img{display:none;height:44px;width:auto}
+[dir=rtl] .es-lockup img.rtl:not(.white){display:inline-block}
+[dir=ltr] .es-lockup img.ltr:not(.white){display:inline-block}
+body.dark .es-lockup img.cream{display:none}
+body.dark[dir=rtl] .es-lockup img.rtl.white{display:inline-block}
+body.dark[dir=ltr] .es-lockup img.ltr.white{display:inline-block}
+@media(min-width:900px){.es-lockup img{height:48px}}
