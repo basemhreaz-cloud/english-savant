@@ -1,4 +1,4 @@
-/* ENGLISH SAVANT service worker - offline shell + runtime cache + optional inventory sync */const CACHE = 'english-savant-v132-pwa';
+/* ENGLISH SAVANT service worker - offline shell + runtime cache + optional inventory sync */const CACHE = 'english-savant-v133-pwa';
 const ROOT = '/english-savant/';
 const OFFLINE = ROOT + 'offline.html';
 const SHELL = [ROOT, ROOT + 'index.html', ROOT + 'offline.html', ROOT + 'manifest.webmanifest', ROOT + 'icons/icon-192.png', ROOT + 'icons/icon-512.png', ROOT + 'icons/apple-touch-icon.png', ROOT + 'assets/adults-logo.webp'];
