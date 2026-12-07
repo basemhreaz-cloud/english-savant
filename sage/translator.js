@@ -56,7 +56,7 @@ function paintPhrase(root){
   var p=PHRASES[state.idx]||PHRASES[0];
   root.querySelector('#tr-out').innerHTML='<p class="tr-ex" dir="'+(rev?'rtl':'ltr')+'">'+h(p[rev?1:0])+'</p><p class="tr-word" dir="'+(rev?'ltr':'rtl')+'">'+h(p[rev?0:1])+'</p><p class="tr-note2">'+h(p[2])+'</p>';
 }
-function personal(t){return /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(t)||/(?:\+?\d[\s().-]*){7,}/.test(t)||/https?:|www\.|@[\w.]{2,}/i.test(t)||/\b(my (?:full )?name is|i am called|my (?:phone|number|address|email|school)|i live (?:at|in)|call me|contact me|date of birth|password|passport|national id)\b/i.test(t)||/(اسمي|رقم الموبايل|رقم التليفون|رقمي|عنواني|ساكن في|كلمة السر|الرقم القومي)/.test(t)}
+function personal(t){return /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(t)||/(?:\+?\d[\s().-]*){7,}/.test(t)||/https?:|www\.|@[\w.]{2,}/i.test(t)||/\b(my (?:full )?name is|i am called|my (?:phone|number|address|email)|i live (?:at|in)|call me|contact me|date of birth|password|passport|national id)\b/i.test(t)||/(اسمي|رقم الموبايل|رقم التليفون|رقمي|عنواني|ساكن في|كلمة السر|الرقم القومي)/.test(t)}
 function ask(data,button,out){
   if(Date.now()-state.last<12000)return Promise.reject(new Error(tx('استنى لحظات قبل الطلب التالي، علشان الخدمة المجانية تكفي الجميع.','Wait a few seconds before the next request, so the free service keeps working for everyone.')));
   if(data.text&&personal(data.text))return Promise.reject(new Error(tx('احذف أي اسم أو رقم أو بيانات شخصية واكتب نصًا دراسيًا فقط.','Remove any name, number or personal detail and write study text only.')));
