@@ -9,7 +9,7 @@ var DS=window.DS={version:1};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 DS.esc=esc;
 /* ---------- build id: every content fetch carries it, so a returning student never reads a stale file ---------- */
-DS.BUILD='v123';   /* bump together with CACHE in sw.js on every deploy; tools/check_build.py fails if they differ */
+DS.BUILD='v124';   /* bump together with CACHE in sw.js on every deploy; tools/check_build.py fails if they differ */
 (function(){var of=window.fetch;if(!of)return;window.fetch=function(input,init){try{var method=(init&&init.method)||(input&&input.method)||'GET';if(!/^GET$/i.test(method))return of.call(this,input,init);if(input instanceof URL)input=input.href;var abs=new URL(typeof input==='string'?input:(input&&input.url)||'',location.href);if(abs.origin!==location.origin||!/.(json|js|css|html|webmanifest)$/i.test(abs.pathname))return of.call(this,input,init);if(abs.searchParams.get('v')!==DS.BUILD)abs.searchParams.set('v',DS.BUILD);var nu=abs.href;if(typeof input==='string')return of.call(this,nu,init);return of.call(this,new Request(nu,input),init)}catch(e){}return of.call(this,input,init)}})();
 function arFix(s){return String(s==null?'':s).replace(/\u06A9/g,'\u0643').replace(/[\u06CC\u06D2]/g,'\u064A').replace(/[\u06C0\u06C1\u06C2\u06D5\u06BE]/g,'\u0647').replace(/\u06C3/g,'\u0629').replace(/[\u06F0-\u06F9]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-144)}).replace(/\u200C/g,'')}
 DS.arFix=arFix;
@@ -107,7 +107,7 @@ function enhance(sel){
  var btn=D.createElement('button');btn.type='button';btn.className='ds-select-btn';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
  var lab=sel.getAttribute('aria-label')||(sel.id&&D.querySelector('label[for="'+sel.id+'"]')&&D.querySelector('label[for="'+sel.id+'"]').textContent);if(lab)btn.setAttribute('aria-label',lab);
  btn.innerHTML='<span class="v"></span>'+DS.icon('chev');
- var list=D.createElement('ul');list.className='ds-select-list';list.setAttribute('role','listbox');list.hidden=true;list.tabIndex=-1;
+ var list=D.createElement('ul');list.className='ds-select-list';list.id=sel.id?sel.id+'-list':'';list.setAttribute('role','listbox');list.hidden=true;list.tabIndex=-1;
  wrap.appendChild(btn);wrap.appendChild(list);var o={sel:sel,wrap:wrap,btn:btn,list:list,idx:0};sel._ds=o;
  function items(){return [].slice.call(sel.options)}
  function sync(){var opts=items();list.innerHTML=opts.map(function(op,i){return '<li role="option" data-i="'+i+'"'+(op.disabled?' aria-disabled="true"':'')+(op.selected?' aria-selected="true"':'')+'>'+esc(op.textContent)+'</li>'}).join('');
