@@ -92,7 +92,7 @@ DS.route('/translator',function(){DS.tab('practice');DS.title('المترجم','
       var data={mode:'translate',grade:root.querySelector('#tr-grade').value,text:String(root.querySelector('#tr-text').value||'').trim(),direction:root.querySelector('#tr-aidir').value};
       if(!data.text){out.innerHTML='<p class="tr-err">'+h(tx('اكتب كلمة أو جملة دراسية أولًا.','Write a study word or sentence first.'))+'</p>';return}
       ask2(data,btn,out).then(function(r){
-        var text=String(r.text||'').replace(/^#{1,6}\s+/gm,'').replace(/\*\*/g,'').replace(/^\|[- :|]+\|$/gm,'').replace(/\|/g,' · ');
+        var text=DS.arFix(String(r.text||'')).replace(/^#{1,6}\s+/gm,'').replace(/\*\*/g,'').replace(/^\|[- :|]+\|$/gm,'').replace(/\|/g,' · ');
         out.innerHTML='<span class="tr-badge">'+h(tx('إجابة مولّدة بالذكاء الاصطناعي · راجعها مع المدرّس','AI-generated answer · check it with your teacher'))+'</span><div class="tr-prose">'+h(text)+'</div><div class="tr-actions"><button type="button" class="tr-btn" id="tr-aispeak">'+h(tx('اسمع','Listen'))+'</button><button type="button" class="tr-btn tr-btn-2" id="tr-aicopy">'+h(tx('انسخ الإجابة','Copy the answer'))+'</button></div>';
         var sp=out.querySelector('#tr-aispeak'),cp=out.querySelector('#tr-aicopy');
         sp.onclick=function(){speak(text,this)};
