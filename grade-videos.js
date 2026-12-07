@@ -103,8 +103,9 @@
       player.preload = "none";
       player.playsInline = true;
       const version = /^[a-f0-9]{12}$/.test(l.media_version || "") ? "?v=" + l.media_version : "";
-      player.poster = poster + version;
-      player.src = l.mp4 + version;
+      const REL="https://github.com/basemhreaz-cloud/english-savant/releases/download/lesson-videos/", map=u=>/^videos\//.test(u)?REL+u.slice(7):u, q=u=>/^https:\/\/github\.com\//.test(u)?"":version;
+      player.poster = map(poster) + q(map(poster));
+      player.src = map(l.mp4) + q(map(l.mp4));
       player.setAttribute("aria-label", l.title);
     } else {
       if (!/^[A-Za-z0-9_-]{11}$/.test(l.youtube)) throw Error("youtube");
