@@ -5,7 +5,7 @@ var h=DS.esc;
 var API='https://english-savant-ai.basemhreaz.workers.dev/';
 var PHRASES=[["Good morning.", "صباح الخير.", "تُقال للتحية في الصباح."], ["How are you?", "كيف حالك؟", "سؤال عن الحال. الرد مثل: I am fine, thank you."], ["My name is Basem.", "اسمي باسم.", "استخدم My name is ثم اسمك لتقديم نفسك."], ["I am learning English.", "أنا أتعلّم الإنجليزية.", "المضارع المستمر يصف نشاطًا جاريًا في هذه الفترة."], ["Could you help me, please?", "هل يمكنك مساعدتي من فضلك؟", "صيغة مهذّبة لطلب المساعدة."], ["Thank you very much.", "شكرًا جزيلًا لك.", "للتعبير عن الامتنان."], ["Where is the school?", "أين المدرسة؟", "Where للسؤال عن المكان."], ["I do not understand.", "أنا لا أفهم.", "يمكنك بعدها طلب التوضيح: Could you explain, please?"], ["Please speak slowly.", "من فضلك تكلّم ببطء.", "طلب مهذّب يساعدك أثناء التعلّم."], ["See you tomorrow.", "أراك غدًا.", "عبارة وداع عندما تتوقّع مقابلة الشخص في اليوم التالي."]];
 var GRADES=[["kg1","KG1","KG1"],["kg2","KG2","KG2"],["p1","الصف 1 الابتدائي","Grade 1"],["p2","الصف 2 الابتدائي","Grade 2"],["p3","الصف 3 الابتدائي","Grade 3"],["p4","الصف 4 الابتدائي","Grade 4"],["p5","الصف 5 الابتدائي","Grade 5"],["p6","الصف 6 الابتدائي","Grade 6"],["r1","أول إعدادي","Grade 7"],["r2","ثاني إعدادي","Grade 8"],["r3","ثالث إعدادي","Grade 9"],["s1","أول ثانوي","Grade 10"],["s2","ثاني ثانوي","Grade 11"],["s3","ثالث ثانوي","Grade 12"],["adult","كبار","Adults"]];
-var DIRS=[["en-ar","English → العربية","English → Arabic"],["ar-en","العربية → English","Arabic → English"]];
+var DIRS=[["en-ar","English ← العربية","English → Arabic"],["ar-en","العربية ← English","Arabic → English"]];
 var state={dir:'en-ar',idx:0,grade:'p4',last:0};
 function en(){return DS.lang()==='en'}
 function tx(ar,e){return en()&&e?e:ar}
