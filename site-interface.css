@@ -454,3 +454,13 @@ body.dark .es-lockup img.cream{display:none}
 body.dark[dir=rtl] .es-lockup img.rtl.white{display:inline-block}
 body.dark[dir=ltr] .es-lockup img.ltr.white{display:inline-block}
 @media(min-width:900px){.es-lockup img{height:48px}}
+
+/* identity lockup: exactly one, correctly sized (beats the legacy 25x27 header img rule) */
+.es-lockup img{display:none!important;height:44px!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}
+[dir=rtl] .es-lockup img.rtl{display:inline-block!important}
+[dir=ltr] .es-lockup img.ltr{display:inline-block!important}
+[dir=rtl] body.dark .es-lockup img.rtl.cream,[dir=ltr] body.dark .es-lockup img.ltr.cream{display:none!important}
+[dir=rtl] body.dark .es-lockup img.rtl.white{display:inline-block!important}
+[dir=ltr] body.dark .es-lockup img.ltr.white{display:inline-block!important}
+@media(min-width:900px){.es-lockup img{height:48px!important}}
+.brand:has(.es-lockup)>span:not(.es-lockup){display:none!important}
