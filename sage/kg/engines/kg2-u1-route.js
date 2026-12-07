@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var DATA = null, PENDING = null, AUDIO = {}, player = null, SEL = null;
-  var A = '../../assets/kg2/u1/';
+  var A = '../assets/kg2/u1/';
 
   function esc(s) {
     s = String(s == null ? '' : s);
@@ -26,7 +26,7 @@
   }
   function clip(id) {
     if (!id || !AUDIO[id]) return null;
-    return '../../' + AUDIO[id];
+    return '../' + AUDIO[id];
   }
   function play(id, btn) {
     var src = clip(id);
@@ -71,7 +71,7 @@
   function load() {
     if (DATA) return Promise.resolve(DATA);
     if (PENDING) return PENDING;
-    PENDING = fetch('../../kg2-u1.json?v=' + build(), { cache: 'no-cache' }).then(function (r) {
+    PENDING = fetch('kg2-u1.json?v=' + build(), { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('u1 data ' + r.status);
       return r.json();
     }).then(function (d) {
