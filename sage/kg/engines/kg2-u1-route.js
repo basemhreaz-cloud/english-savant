@@ -196,7 +196,13 @@
       panel.scrollIntoView({ block: 'nearest' });
     }
 
-    root.addEventListener('click', function (e) {
+    if (!window.__k2u1Bound) {
+      window.__k2u1Bound = 1;
+      document.addEventListener('click', function (e) { if (window.__k2u1Handler) window.__k2u1Handler(e) });
+    }
+    window.__k2u1Handler = function (e) {
+      var r = document.getElementById('k2u-root');
+      if (!r || !r.contains(e.target)) return;
       var play2 = e.target.closest ? e.target.closest('.k2u-play[data-audio]') : null;
       if (play2) {
         e.preventDefault(); e.stopPropagation();
@@ -206,21 +212,30 @@
       var tile = e.target.closest ? e.target.closest('.k2u-tile') : null;
       if (tile) { openTile(tile, +tile.getAttribute('data-i')); return; }
 
+      panel = document.getElementById('k2u1-panel') || panel;
       var picBtn = e.target.closest ? e.target.closest('.k2u1-pic[data-pair]') : null;
       if (picBtn) {
         var pair = (picBtn.getAttribute('data-pair') || '').split('|');
-        var ar1 = pair[0], en1 = pair[1];
-        if (ar1 && en1) {
-          var s1 = clip(ar1), s2 = clip(en1);
-          if (s1 && s2) {
-            if (!player) player = new Audio();
-            player.pause(); player.src = s1;
-            picBtn.setAttribute('aria-busy', 'true');
-            player.onended = function () { player.src = s2; player.play().catch(function () { picBtn.removeAttribute('aria-busy') }); player.onended = function () { picBtn.removeAttribute('aria-busy') } };
-            player.onerror = function () { picBtn.removeAttribute('aria-busy') };
+        var seq = [pair[0], pair[1]].filter(function (x) { return x && AUDIO[x] });
+        if (seq.length) {
+          if (!player) player = new Audio();
+          player.pause();
+          picBtn.setAttribute('aria-busy', 'true');
+          var k = 0;
+          var nextClip = function () {
+            if (k >= seq.length) {
+              picBtn.removeAttribute('aria-busy');
+              player.onended = null; player.onerror = null;
+              return;
+            }
+            var src2 = clip(seq[k++]);
+            player.onended = nextClip;
+            player.onerror = nextClip;
+            player.src = src2;
             player.play().catch(function () { picBtn.removeAttribute('aria-busy') });
-          }
-        } else if (en1) play(en1, picBtn);
+          };
+          nextClip();
+        }
         return;
       }
       var kite = e.target.closest ? e.target.closest('[data-kite]') : null;
@@ -229,7 +244,7 @@
         kite.setAttribute('aria-pressed', on ? 'false' : 'true');
         return;
       }
-    });
+    };
   }
 
   function mount(root, id) {
