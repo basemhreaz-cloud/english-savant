@@ -20,6 +20,8 @@ var SIAR={};[['عائلة','family'],['عائلتي','family'],['عائلتى','
  if(/^watch\.html\?lesson=/.test(u))return '#/watch/'+u.split('lesson=')[1];
  if(/^[a-z0-9][a-z0-9-]*\.html$/i.test(u))return '#/page/'+u;
  return '#/page/'+u}
+var SITY={'تقييم':'Assessment','تقييم درس':'Lesson assessment','فيديو':'Video','صفحة':'Page','صف دراسي':'Grade','شرح تفاعلي':'Explanation','أداة':'Tool','كتب ومراجعات':'Books and revision','منهج سعودي':'Saudi curriculum'};
+function siType(y){return DS.lang()==='en'?(SITY[y]||y||''):(y||'')}
 DS.route('/search',function(){
  DS.tab('practice');DS.title('\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639','Site search');
  siLoad();
@@ -34,7 +36,7 @@ D.addEventListener('input',function(e){
   var qs=[q],qm=q.split(' ').map(function(w){return SIAR[w]||w}).join(' ');if(qm!==q)qs.push(qm);var hits=[];for(var i=0;i<list.length&&hits.length<40;i++){var it=list[i];var hay=siNoAl(siNorm(it.t+' '+it.k));for(var jj=0;jj<qs.length;jj++){if(hay.indexOf(qs[jj])>-1){hits.push(it);break}}}
   if(!hits.length){out.innerHTML='<p class="ds-sub">'+DS.t('\u0645\u0641\u064a\u0634 \u0646\u062a\u0627\u064a\u062c \u0644\u0644\u0628\u062d\u062b \u062f\u0647.','No results for that search.')+'</p>';return}
   var h='<p class="ds-sub">'+DS.num(hits.length)+' '+DS.t('\u0646\u062a\u064a\u062c\u0629','results')+'</p>';
-  hits.forEach(function(it){h+='<a class="ds-rowlink" href="'+siHref(it.u)+'"><span class="tx"><b>'+DS.esc(it.t||'')+'</b><small>'+DS.esc(it.y||'')+'</small></span><span aria-hidden="true">\u203a</span></a>'});
+  hits.forEach(function(it){h+='<a class="ds-rowlink" href="'+siHref(it.u)+'"><span class="tx"><b>'+DS.esc(it.t||'')+'</b><small>'+DS.esc(siType(it.y))+'</small></span><span aria-hidden="true">\u203a</span></a>'});
   out.innerHTML=h;
  });
 });
