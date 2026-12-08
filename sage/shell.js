@@ -83,7 +83,7 @@ DS.route('/me',function(){
  return '<section class="ds-hero"><h1>'+DS.t('الإعدادات','Settings')+'</h1></section><div class="ds-stack">'
  +'<div class="ds-card"><b>'+DS.t('المظهر','Appearance')+'</b><div class="ds-grid ds-grid--2" style="margin-top:8px">'+b('theme','auto',th,'تلقائي','Auto')+b('theme','light',th,'فاتح','Light')+b('theme','dark',th,'ليلي','Dark')+'</div></div>'
  +'<div class="ds-card"><b>'+DS.t('اللغة','Language')+'</b><div class="ds-grid ds-grid--2" style="margin-top:8px">'+b('lang','ar',lg,'العربية','العربية')+b('lang','en',lg,'English','English')+'</div></div>'
- +'<a class="ds-btn ds-btn--soft" href="#/download">'+DS.t('حمّل التطبيق','Download the app')+'</a>'
+ +'<a class="ds-btn ds-btn--soft" href="../download.html">'+DS.t('حمّل التطبيق','Download the app')+'</a>'
  +'<a class="ds-btn ds-btn--soft" href="../classic.html">'+DS.t('الموقع القديم','Classic site')+'</a></div>';
 });
 
