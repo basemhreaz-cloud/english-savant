@@ -93,6 +93,6 @@ button,.button,.chip,.icon-button{border-radius:12px}.island-toggle{border-radiu
 <script src="shell.js"></script>
 <script src="bidi.js"></script>
 <script>(function(){function ic(){var d=DS.theme()==='dark'?'dark':'light';var a=document.getElementById('fav'),b=document.getElementById('fav16');if(a)a.href='../icons/a/favicon-'+d+'-32.png';if(b)b.href='../icons/a/favicon-'+d+'-16.png'}ic();document.addEventListener('ds:rendered',ic);window.addEventListener('storage',ic)})()</script>
-<script>try{history.replaceState(null,'','#/unit/p1-u1-s4')}catch(e){location.hash='#/unit/p1-u1-s4'};DS.start({wide:true,assetBase:''})</script>
+<script>try{history.replaceState(null,'',location.pathname+location.search+'#/unit/p1-u1-s4')}catch(e){location.hash='#/unit/p1-u1-s4'};DS.start({wide:true,assetBase:''})</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})}</script>
 </body></html>
