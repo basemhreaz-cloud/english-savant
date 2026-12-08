@@ -139,7 +139,7 @@ DS.select={enhance:function(root){(root||D).querySelectorAll('select[data-ds-sel
 D.addEventListener('ds:rendered',function(){DS.select.enhance()});
 })();
 /* fonts */
-(function(){var l=D.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';D.head.appendChild(l)})();
+(function(){var s=D.currentScript||[].slice.call(D.getElementsByTagName('script')).filter(function(x){return /ds\.js/.test(x.src)})[0];var b=s?s.src.replace(/[^\/]*$/,''):'';var l=D.createElement('link');l.rel='stylesheet';l.href=b+'fonts.css';D.head.appendChild(l)})();
 })();
 /* ---------- v1.6.3 ---------- */
 (function(){var D=document;
